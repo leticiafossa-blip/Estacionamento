@@ -19,6 +19,7 @@ CASOS = [
     ('18:01:00', 'H1 frente direita', 0, 0, 'carro parado na vaga da frente'),
     ('18:04:00', 'H2 fileira esquerda', 3, 9, 'frente da fileira esquerda vazia'),
     ('18:04:00', 'H2 fundo (muro)', 2, 5, 'vagas vazias junto ao muro'),
+    ('18:01:05', 'H2 fileira direita', 2, 2, 'duas vagas vazias na ponta da fileira direita'),
     ('18:03:00', 'C Esc fileira do fundo', 0, 1, 'fileira do fundo cheia'),
     ('18:05:30', 'Área A/B', 1, 6, 'dois carros acharam vaga na A/B 2 às 18:06'),
     ('18:02:00', 'A/B1 fileira da calçada', 0, 1, 'carro branco na primeira vaga da calçada'),
