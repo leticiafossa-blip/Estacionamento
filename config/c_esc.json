@@ -1,0 +1,118 @@
+{
+  "camera": "Estac. C Esc.",
+  "area": "C",
+  "pasta": "C_Esc",
+  "ordem": 6,
+  "inicio_gravacao": "2026-08-27 17:59:59",
+  "resolucao": [
+    1920,
+    1080
+  ],
+  "imgsz": 960,
+  "pre_processamento": {
+    "noite_inicio": "18:00",
+    "noite_fim": "06:00",
+    "limiar_noite": 100,
+    "conf_dia": 0.25,
+    "conf_noite": 0.2,
+    "realce_noite": false,
+    "gama": 1.6
+  },
+  "regras": {
+    "segundos_parado": 10,
+    "tolerancia_movimento": 0.15,
+    "janela_suavizacao_s": 120,
+    "quantil_suavizacao": 0.8
+  },
+  "setores": [
+    {
+      "nome": "C Esc fileira do fundo",
+      "capacidade": 14,
+      "poligono": [
+        [
+          600,
+          100
+        ],
+        [
+          1000,
+          60
+        ],
+        [
+          1550,
+          60
+        ],
+        [
+          1550,
+          140
+        ],
+        [
+          1000,
+          190
+        ],
+        [
+          600,
+          160
+        ]
+      ],
+      "zoom": 3
+    },
+    {
+      "nome": "C Esc fileira da van",
+      "capacidade": 8,
+      "poligono": [
+        [
+          980,
+          280
+        ],
+        [
+          1300,
+          200
+        ],
+        [
+          1560,
+          170
+        ],
+        [
+          1580,
+          240
+        ],
+        [
+          1350,
+          290
+        ],
+        [
+          1100,
+          360
+        ],
+        [
+          980,
+          360
+        ]
+      ]
+    }
+  ],
+  "linhas": [],
+  "relogio": [
+    [
+      0,
+      "2026-08-27 18:00:01"
+    ],
+    [
+      1799,
+      "2026-08-27 18:30:00"
+    ],
+    [
+      2699,
+      "2026-08-27 18:45:00"
+    ],
+    [
+      3480,
+      "2026-08-27 18:58:00"
+    ],
+    [
+      3550,
+      "2026-08-27 18:59:10"
+    ]
+  ],
+  "vagas_total": 34
+}

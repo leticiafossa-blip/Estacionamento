@@ -1,0 +1,47 @@
+[server]
+# Os cortes das câmeras têm até ~750 MB
+maxUploadSize = 2000
+
+[client]
+# Esconde as opções de desenvolvedor (Deploy, Rerun...); a troca de tema continua no menu
+toolbarMode = "viewer"
+
+# Tema claro e escuro: o visitante escolhe em ⋮ → Settings → Theme
+# (o padrão acompanha o modo do celular/computador)
+[theme]
+font = "sans-serif"
+baseRadius = "0.75rem"
+buttonRadius = "0.6rem"
+showSidebarBorder = false
+headingFontWeights = [700, 700, 600, 600, 600, 600]
+chartCategoricalColors = ["#2563eb", "#7c3aed", "#0d9488", "#d97706", "#dc2626", "#64748b"]
+
+[theme.light]
+primaryColor = "#1d4ed8"
+backgroundColor = "#f4f6f9"
+secondaryBackgroundColor = "#ffffff"
+textColor = "#0f172a"
+borderColor = "#e5e9f0"
+dataframeHeaderBackgroundColor = "#f8fafc"
+
+[theme.light.sidebar]
+backgroundColor = "#0f172a"
+secondaryBackgroundColor = "#1e293b"
+textColor = "#cbd5e1"
+primaryColor = "#60a5fa"
+borderColor = "#1e293b"
+
+[theme.dark]
+primaryColor = "#4c8dff"
+backgroundColor = "#0b1220"
+secondaryBackgroundColor = "#131c2e"
+textColor = "#e6edf3"
+borderColor = "#22304a"
+dataframeHeaderBackgroundColor = "#131c2e"
+
+[theme.dark.sidebar]
+backgroundColor = "#060b16"
+secondaryBackgroundColor = "#131c2e"
+textColor = "#cbd5e1"
+primaryColor = "#60a5fa"
+borderColor = "#131c2e"

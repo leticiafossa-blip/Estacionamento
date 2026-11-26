@@ -1,0 +1,17 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "site",
+      "runtimeExecutable": "C:/Users/Leticia.fossa/AppData/Local/Python/bin/python3.14.exe",
+      "runtimeArgs": ["-m", "streamlit", "run", "app.py", "--server.headless", "true", "--server.port", "8602"],
+      "port": 8602
+    },
+    {
+      "name": "teste-mapa",
+      "runtimeExecutable": "C:/Users/Leticia.fossa/AppData/Local/Python/bin/python3.14.exe",
+      "runtimeArgs": ["-m", "http.server", "8603", "--bind", "127.0.0.1", "--directory", "C:/Users/LETICI~1.FOS/AppData/Local/Temp/claude/6c86bc9664165233/224f2794-9d55-4e9d-95e2-939f532efa32/scratchpad"],
+      "port": 8603
+    }
+  ]
+}

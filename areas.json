@@ -1,0 +1,13 @@
+{
+  "H": {
+    "vagas_total": 90
+  },
+  "A/B": {
+    "vagas_total": 32,
+    "obs": "A/B 1 e A/B 2 veem o mesmo estacionamento"
+  },
+  "C": {
+    "vagas_total": 48,
+    "obs": "C Rampa 14 + C Esc. 34"
+  }
+}

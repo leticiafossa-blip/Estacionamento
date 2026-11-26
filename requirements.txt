@@ -1,0 +1,8 @@
+ultralytics>=8.4
+opencv-python-headless
+lap
+numpy
+pandas
+plotly
+streamlit>=1.40
+streamlit-image-coordinates

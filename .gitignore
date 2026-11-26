@@ -1,0 +1,14 @@
+# Vídeos das câmeras (GBs): ficam só na máquina / Google Drive
+videos/**/*.mp4
+videos/**/*.MP4
+videos/**/*.avi
+videos/**/*.mkv
+videos/*.mp4
+
+# Backups e temporários
+dados_backup/
+__pycache__/
+*.pyc
+*.zip
+dados/**/progresso.json
+.venv/

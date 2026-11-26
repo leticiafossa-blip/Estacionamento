@@ -1,0 +1,2 @@
+Coloque aqui o vídeo da câmera Estac. C Rampa (.mp4, .avi, .mov ou .mkv).
+Use um vídeo por pasta: se houver mais de um, o site usa o primeiro em ordem de nome.

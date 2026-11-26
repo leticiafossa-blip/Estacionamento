@@ -1,0 +1,126 @@
+"""Painel do guarda: todas as áreas e câmeras, e para onde mandar o próximo carro."""
+
+import plotly.express as px
+import streamlit as st
+
+import mapa
+import sistema
+import ui
+
+hora = sistema.horario_atual()
+ui.cabecalho('Painel do guarda', 'Situação de todas as áreas e câmeras, para orientar os motoristas', hora)
+if hora is None:
+    ui.vazio('Nenhum vídeo processado ainda', 'Use Câmeras e vídeos, no menu lateral.')
+    st.stop()
+
+cameras = sistema.listar_cameras()
+estado = sistema.estado_em(hora)
+areas = sistema.por_area(estado)
+if estado.empty:
+    ui.vazio('Sem imagem das câmeras neste momento', 'Nenhuma câmera tem gravação neste horário.')
+    st.stop()
+
+livres = int(areas['livres'].sum())
+capacidade = int(areas['capacidade'].sum())
+ocupacao = 1 - livres / capacidade if capacidade else 0
+periodo = estado['periodo'].iloc[0]
+ativas = estado['camera_id'].nunique()
+
+aba_geral, aba_cameras, aba_historico = st.tabs(['Visão geral', 'Câmeras', 'Histórico'])
+
+# ---------------------------------------------------------------------------
+# Visão geral
+# ---------------------------------------------------------------------------
+with aba_geral:
+    ui.html(ui.grade([
+        ui.kpi('Vagas livres', livres, f'de {capacidade} vagas · parte estimada'),
+        ui.kpi('Ocupação', f'{ocupacao:.0%}', barra=ocupacao),
+        ui.kpi('Câmeras ativas', f'{ativas}/{len(cameras)}', 'com imagem agora'),
+        ui.kpi('Período', 'Noite' if periodo == 'noite' else 'Dia',
+               'detecção ajustada para baixa luz' if periodo == 'noite' else 'detecção padrão'),
+    ], 4))
+    ui.html(ui.direcionar(sistema.melhores_setores(estado, 3)))
+
+    coluna_mapa, coluna_dados = st.columns([2, 3], gap='medium')
+    with coluna_mapa:
+        ui.html(f'<div class="ei-card" style="padding:10px">{mapa.svg(areas, sistema.tema_escuro())}</div>')
+    with coluna_dados:
+        ui.html(ui.grade([ui.cartao_area(a, ui.observacao_area(a)) for a in areas.itertuples()], 3))
+        ui.html('<div style="height:14px"></div>' + ui.tabela_setores(estado))
+        for a in areas[areas['sobreposta']].itertuples():
+            nomes = sorted(estado[estado['area'] == a.area]['camera'].unique())
+            ui.html(f'<div class="ei-obs" style="margin:8px 4px">{" e ".join(nomes)} enxergam o mesmo '
+                    f'estacionamento por ângulos diferentes: as linhas delas se sobrepõem, e o total da '
+                    f'Área {a.area} ({int(a.livres)} livres de {int(a.capacidade)}) junta as duas.</div>')
+
+# ---------------------------------------------------------------------------
+# Câmeras
+# ---------------------------------------------------------------------------
+with aba_cameras:
+    colunas = st.columns(3, gap='medium')
+    for i, (id_camera, config) in enumerate(cameras.items()):
+        with colunas[i % 3]:
+            da_camera = estado[estado['camera_id'] == id_camera]
+            if da_camera.empty:
+                ui.html(f'<div class="ei-card ei-vazio" style="padding:40px 10px"><b>{config["camera"]}</b>'
+                        'sem gravação neste horário</div>')
+                continue
+            imagem = sistema.imagem_camera(id_camera, config, hora, estado)
+            if imagem is not None:
+                st.image(imagem, width='stretch')
+            area = areas[areas['area'] == config.get('area')]
+            if not area.empty and area['sobreposta'].iloc[0]:
+                # Câmeras que olham o mesmo estacionamento: cada uma só vê parte dele,
+                # então o número que vale é o da área (as duas câmeras juntas)
+                outras = [c['camera'] for i, c in cameras.items()
+                          if i != id_camera and c.get('area') == config.get('area')]
+                a = area.iloc[0]
+                texto = (f'Área {a["area"]}: {int(a["livres"])} livres de {int(a["capacidade"])}'
+                         f'<br><small>mesmo estacionamento de {", ".join(outras)}, outro ângulo</small>')
+            else:
+                fora = sistema.vagas_fora_da_visao(config)
+                extra = f' (+{fora} fora da visão)' if fora else ''
+                texto = (f'{int(da_camera["livres"].sum())} livres de {int(da_camera["capacidade"].sum())}'
+                         f'{extra}')
+            _, gravado = sistema.momento_gravado(config, hora)
+            if (hora - gravado).total_seconds() > 30:
+                # A câmera só grava com movimento: a imagem é a última gravada
+                texto += f'<br><small>última imagem gravada: {gravado:%H:%M:%S} (a câmera grava só com movimento)</small>'
+            ui.html(f'<div class="ei-cam"><span class="ei-ponto"></span><b>{config["camera"]}</b>'
+                    f'<span style="text-align:right">{texto}</span></div><div style="height:14px"></div>')
+
+# ---------------------------------------------------------------------------
+# Histórico
+# ---------------------------------------------------------------------------
+with aba_historico:
+    serie = sistema.serie_por_area('5min')
+    figura = px.line(serie, x='horario', y='ocupacao', color='area',
+                     labels={'horario': '', 'ocupacao': 'ocupação', 'area': 'Área'},
+                     color_discrete_map=ui.COR_AREA)
+    figura.add_vline(x=hora, line_dash='dot', line_color='#94a3b8')
+    figura.update_traces(line_width=2.5)
+    figura.update_yaxes(tickformat='.0%', range=[0, 1.05])
+    figura.update_layout(height=340, margin=dict(l=0, r=0, t=10, b=0), legend_title_text='')
+    ui.secao('Ocupação de cada área ao longo do dia')
+    with st.container(border=True):
+        st.plotly_chart(figura, width='stretch')
+
+    picos = []
+    for area, grupo in serie.groupby('area'):
+        linha = grupo.loc[grupo['ocupacao'].idxmax()]
+        picos.append(ui.kpi(f'Área {area} · mais cheia', f'{linha["ocupacao"]:.0%}',
+                            f'às {linha["horario"]:%H:%M}'))
+    ui.secao('Momento mais cheio de cada área')
+    ui.html(ui.grade(picos, 3))
+
+    janelas = sistema.passagens_por_janela('15min')
+    if not janelas.empty:
+        figura = px.bar(janelas, x='horario', y='veiculos', color='sentido', barmode='group',
+                        labels={'horario': '', 'veiculos': 'veículos', 'sentido': ''})
+        figura.add_vline(x=hora, line_dash='dot', line_color='#94a3b8')
+        figura.update_layout(height=280, margin=dict(l=0, r=0, t=10, b=0))
+        ui.secao('Entradas e saídas a cada 15 minutos')
+        with st.container(border=True):
+            st.plotly_chart(figura, width='stretch')
+
+ui.html(f'<div class="ei-rodape">Dados das gravações de {hora:%d/%m/%Y}, reproduzidas em tempo real.</div>')
