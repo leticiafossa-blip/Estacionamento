@@ -1,0 +1,112 @@
+# Estacionamento Inteligente (SENAI Blumenau)
+
+Responda sempre em português. Esta pasta (`Desktop\Claude\...`) é a cópia de trabalho e o repositório Git
+(remoto: `https://github.com/leticiafossa-blip/Estacionamento.git`, branch `main`). A cópia antiga em
+`Downloads\estacionamento-inteligente-projeto\estacionamento-inteligente` tem conteúdo idêntico (conferido em
+07/12/2026), mas **não deve mais ser editada**: trabalhe só aqui.
+
+## Objetivo
+Trabalho em grupo da disciplina de Big Data (prof. Leonardo Vianna), **entrega final em 15/12/2026**. Protótipo
+que estima vagas livres do estacionamento do SENAI a partir das gravações de 7 câmeras (Estac. H 1/H 2/H 3,
+A/B 1, A/B 2, C Rampa, C Esc.), de dia e de noite, com um modelo de visão pré-treinado (YOLO26). O resultado é um
+site com cara de produto real: tela do aluno, painel do guarda, demonstração de detecção ao vivo para a sala e
+páginas de administração. Não precisa ser 100% preciso, mas precisa ajudar e parecer o que seria usado de verdade.
+
+Critérios de avaliação: entendimento do problema 20%, planejamento da solução de IA 20%, conceitos de IA 10%,
+implementação 20%, apresentação 10%, trabalho em equipe 20%. Roteiro do relatório em `ROTEIRO_RELATORIO.md`.
+
+## O que já foi decidido e feito
+**Pipeline (estacionamento.py, processar.py, processar_tudo.py)**
+- YOLO26 `yolo26s.pt` local (a rede do SENAI bloqueia o download por SSL; só os `.pt` da pasta aparecem no site).
+  Classes COCO 2, 3, 5, 7 (carro, moto, ônibus, caminhão). Rastreamento ByteTrack.
+- Contagem por **setor** (polígono com capacidade), não vaga a vaga: o piso de paver quase não tem vagas pintadas.
+  O setor do carro é decidido pelo ponto onde ele toca o chão (base da caixa). Só conta carro parado há ≥ 10 s.
+- Período dia/noite decidido pelo **horário da gravação** (noite 18:00 às 06:00), não pelo brilho. Confiança
+  mínima 0,25 de dia e 0,20 à noite. O realce CLAHE foi testado, não ajudou e ficou desligado.
+- Suavização: quantil 0,8 numa janela de 120 s (`regras.janela_suavizacao_s`, `quantil_suavizacao`), recalculada
+  pelo site a partir de `deteccoes_brutas`. Mudar capacidade ou regra **não exige reprocessar**.
+- Intervalo de análise automático: 1 imagem a cada 3 s (câmeras sem linha de portão) ou 1 s (com linha).
+  Vídeos longos (24 h) são lidos só nos quadros-chave (PyAV, `modo='chave'`).
+- Zoom na fileira do fundo da C Esc. (recorta, amplia 3× e detecta de novo): passou de 3–4 para 8–11 carros.
+  Na C Rampa o zoom piora (carros grandes); lá o problema é o poste ofuscando a fileira da frente à noite.
+- Entradas/saídas por linha de portão existem no código, mas **nenhuma linha foi marcada** (não se sabe quais
+  câmeras veem os portões).
+
+**Dados e relógio**
+- Vídeos: cortes de 1 h de 27/08/2026, 18:00–19:00 (`videos\<câmera>\corte_chXX.mp4`: ch87 A/B 1, ch88 A/B 2,
+  ch92 C Esc., ch93 C Rampa, ch96 H 1, ch97 H 2, ch98 H 3). O gravador só grava com movimento e pula trechos, então
+  cada câmera tem pontos de relógio (`relogio` no config) lidos na própria imagem; o site converte tempo do vídeo
+  em horário real. Em 26/11 as 7 câmeras foram recalibradas: diferença entre elas de 1 a 3 s.
+- H 3 também tem o vídeo NVR de 24 h (`NVR_ch98_...mp4`, 2,1 GB), já processado (dia inteiro, `dados/h3/relogio.json`).
+  Resultado antigo do corte da H 3 em `dados_backup\h3_corte`.
+- OCR automático do relógio (`relogio.py`, rapidocr) só é confiável na H 3 e H 2; nas outras acerta pouco
+  (C Esc. 1/12, H 1 6/13). **Decisão:** não processar as 24 h das outras 6 câmeras; ficam como trabalho futuro.
+  O notebook do Colab (`intelpark4_colab.ipynb`) existe, mas nunca foi executado.
+
+**Vagas e áreas** (`areas.json`, `config/*.json`)
+- Totais contados pelo grupo: H = 90, A/B = 32, C = 48 (C Rampa 14 + C Esc. 34). Total 170.
+- A/B 1 e A/B 2 olham o **mesmo** estacionamento: a área usa a taxa combinada das duas (`sobreposta`), e as fotos
+  dessas câmeras são pintadas pela situação da área, sem número por fileira.
+- Vagas fora da visão das câmeras são estimadas com a mesma taxa de ocupação das vistas (por isso o "~" nos totais).
+- Capacidades de setor = quantos carros a câmera vê quando a fileira está cheia. Mudanças pedidas pela Leticia:
+  removidos os setores "C Rampa junto à rampa" e "C Esc canto direito" (não são vagas); H2 redesenhada pelas
+  posições reais dos carros (fileira esquerda 9, fundo/muro 5, fileira direita **14**); A/B 2 fundo 12 e diagonal 8;
+  H 1 frente com 1 vaga visível de cada lado; primeira vaga da calçada da A/B 1 devolvida (só os cones ficam fora).
+- A margem de segurança ("1 livre vira lotado") foi **retirada** depois de calibrar as fileiras; com poucas vagas
+  o rótulo é "Últimas vagas".
+- "Melhor opção" escolhe primeiro a área com mais vagas livres e depois a fileira dentro dela.
+
+**Site (Streamlit 1.64: app.py, sistema.py, ui.py, mapa.py, paginas/)**
+- Público: **Vagas agora** (aluno). Operação: **Painel do guarda** (abas Visão geral, Câmeras, Histórico).
+  Demonstração: **Detecção ao vivo** (trechos de 90 s em `demo\`, e vídeo já anotado como plano B).
+  Administração: **Câmeras e vídeos** (calibração por clique, processar, relógio do site, importar `dados.zip`)
+  e **Testar imagem**. A página Avaliação (`paginas/avaliacao.py`) foi tirada do menu a pedido da Leticia.
+- Sem controle de horário nas telas públicas: o site mostra "ao vivo" (hora real se cair em 18–19 h, senão
+  reproduz a gravação em tempo real em loop) e se atualiza a cada 10 s. Ajuste para ensaio em
+  Câmeras e vídeos → ⏱️ Relógio do site.
+- Planta do campus redesenhada em SVG (`mapa.py`), modos claro e escuro, visual "profissional" aprovado.
+- O painel tira a imagem direto do vídeo no segundo do relógio do site; sem gravação naquele horário, mostra a
+  última imagem com aviso.
+
+## Estado atual (26/11/2026, último trabalho registrado)
+- As 7 câmeras estão calibradas e processadas (18:00–19:00; H 3 com o dia inteiro, 00:14–22:23).
+- `python verificar.py`: **9 de 9 casos certos** (8 casos visuais da lista `CASOS` + a recomendação).
+- Curva do dia da área H (H 3): ~5% de madrugada, ~65% às 8 h, queda no almoço, ~67% às 18 h, esvazia às 22 h.
+- Exemplos de números: às 18:45 a área H ficava com ~25 livres de 90; após as correções de H2, cerca de 9 livres
+  só na H2 às 18:03. Detecção ao vivo testada a ~1,7 análises/s (com o PC ocupado).
+- Processamento local de 1 h de corte: 8 a 15 min por câmera com o intervalo de 3 s.
+- Projeto enviado ao GitHub (commits `459401b` e `d389812`, 26/11). `videos/`, `dados_backup/` e `*.zip` ficam fora
+  do Git (`.gitignore`); `dados/` (251 MB) e `demo/` (99 MB) foram enviados.
+- Limitações conhecidas: contagem por fileira com erro de 1 a 2 carros em fileiras distantes/encobertas; A/B
+  depende de capacidades estimadas; dia × noite só na H 3; nenhuma linha de entrada/saída marcada; sem número
+  de acerto medido (gabarito manual nunca foi feito).
+
+## Próximos passos
+1. Ver com a Leticia o que ela notou de novo no site (ela vinha apontando casos câmera a câmera). Cada caso novo
+   vira uma linha em `CASOS` no `verificar.py`; rodar a verificação depois de qualquer mudança.
+2. Medir o acerto para o relatório (contar carros à mão em ~30 fotos e comparar), mesmo fora do site.
+3. Escrever o relatório com `ROTEIRO_RELATORIO.md` e preparar a apresentação (demo ao vivo + plano B gravado).
+4. Opcionais: contador por linha na A/B (falta saber se só há uma entrada), mapear fileiras equivalentes entre
+   A/B 1 e A/B 2, previsão de lotação, QR Code para a tela do aluno.
+5. Pendências da Leticia: apagar `C:\kaggle` (criado por engano num teste antigo) e, quando quiser, a cópia de
+   Downloads.
+
+## Como rodar
+```powershell
+pip install -r requirements.txt
+```
+```powershell
+python -m streamlit run app.py
+```
+(ou dois cliques em `iniciar_site.bat`; se `python` não for encontrado, use `py`). Abre em `http://localhost:8501`.
+Depois de mudar `sistema.py`/`estacionamento.py`, reinicie o Streamlit (ele nem sempre recarrega esses módulos).
+
+- Processar todas as câmeras prontas: `python processar_tudo.py` (`--refazer` para refazer).
+- Uma câmera: `python processar.py ...` (ver `--help`; `--modo auto|todos|chave`, `--foto-s`, `--refazer-relogio`).
+- Conferir os casos validados: `python verificar.py`.
+- Trechos da demo: `python gerar_demo.py` (`--anotar --cameras ab1 ab2 ...`).
+
+## Histórico
+Conversa da conta antiga (22/10 a 26/11/2026), convertida em Markdown:
+`C:\Users\Leticia.fossa\Desktop\Claude\_Historico-Conta-Antiga\claude-code\2026-10-22_224f2794.md`
+Resumo antigo também em `CONTEXTO_PARA_O_CLAUDE.md` (pode estar desatualizado em relação a este arquivo).
