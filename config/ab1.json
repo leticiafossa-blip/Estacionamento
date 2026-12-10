@@ -86,7 +86,25 @@
       ]
     }
   ],
-  "linhas": [],
+  "linhas": [
+    {
+      "nome": "Entrada A/B (frente)",
+      "pontos": [
+        [
+          1720,
+          620
+        ],
+        [
+          1280,
+          1080
+        ]
+      ],
+      "ponto_interno": [
+        1000,
+        600
+      ]
+    }
+  ],
   "relogio": [
     [
       0,

@@ -452,10 +452,19 @@ def desenhar(frame, resumo, setores, linhas=(), largura_saida=1280, painel=True,
                     1.1, (255, 255, 255), 2)
 
     for linha in linhas:
+        # Linha do portão bem visível: contorno escuro + cor forte, e o nome numa
+        # etiqueta no meio da linha, sempre dentro da imagem
         a, b = [tuple(map(int, p)) for p in linha['pontos']]
-        cv2.line(imagem, a, b, AZUL, espessura + 2)
-        cv2.circle(imagem, tuple(map(int, linha['ponto_interno'])), 8, AZUL, -1)
-        cv2.putText(imagem, linha['nome'], a, cv2.FONT_HERSHEY_SIMPLEX, 1, AZUL, 2)
+        grossura = max(4, imagem.shape[1] // 200)
+        cv2.line(imagem, a, b, (0, 0, 0), grossura + 4, cv2.LINE_AA)
+        cv2.line(imagem, a, b, AZUL, grossura, cv2.LINE_AA)
+        escala = imagem.shape[1] / 1600
+        (tw, th), _ = cv2.getTextSize(linha['nome'], cv2.FONT_HERSHEY_SIMPLEX, escala, 2)
+        mx, my = (a[0] + b[0]) // 2, (a[1] + b[1]) // 2
+        x = min(max(mx - tw // 2, 6), imagem.shape[1] - tw - 12)
+        y = min(max(my, th + 12), imagem.shape[0] - 10)
+        cv2.rectangle(imagem, (x - 6, y - th - 8), (x + tw + 6, y + 8), (0, 0, 0), -1)
+        cv2.putText(imagem, linha['nome'], (x, y), cv2.FONT_HERSHEY_SIMPLEX, escala, AZUL, 2, cv2.LINE_AA)
 
     for v in resumo['veiculos']:
         x1, y1, x2, y2 = v['caixa'].astype(int)

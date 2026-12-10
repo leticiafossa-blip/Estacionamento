@@ -47,6 +47,22 @@ with aba_geral:
     with coluna_dados:
         ui.html(ui.grade([ui.cartao_area(a, ui.observacao_area(a)) for a in areas.itertuples()], 3))
         ui.html('<div style="height:14px"></div>' + ui.tabela_setores(estado))
+        # Linha do portão: quem entrou e saiu, comparado com a contagem das fileiras
+        for area, p in sistema.portao_ate(hora).items():
+            diferenca = p['linha'] - p['fileiras']
+            confere = ('confere com as câmeras' if abs(diferenca) <= sistema.TOLERANCIA_LINHA else
+                       f'{abs(diferenca)} carro(s) de diferença das câmeras')
+            ui.secao(f'Portão da Área {area}')
+            ui.html(ui.grade([
+                ui.kpi('Entradas', p['entradas'], 'desde o início da gravação'),
+                ui.kpi('Saídas', p['saidas'], 'desde o início da gravação'),
+                ui.kpi('Carros pelo portão', p['linha'], confere),
+                ui.kpi('Carros pelas fileiras', p['fileiras'], f'de {p["capacidade"]} vagas'),
+            ], 4))
+            if p['correcoes']:
+                ui.html(f'<div class="ei-obs" style="margin:8px 4px">O contador do portão foi acertado pelas '
+                        f'câmeras {p["correcoes"]} vez(es): algum carro passou sem ser visto ou usou '
+                        'outro acesso.</div>')
         for a in areas[areas['sobreposta']].itertuples():
             nomes = sorted(estado[estado['area'] == a.area]['camera'].unique())
             ui.html(f'<div class="ei-obs" style="margin:8px 4px">{" e ".join(nomes)} enxergam o mesmo '
@@ -112,6 +128,28 @@ with aba_historico:
                             f'às {linha["horario"]:%H:%M}'))
     ui.secao('Momento mais cheio de cada área')
     ui.html(ui.grade(picos, 3))
+
+    controle = sistema.controle_por_linha()
+    if not controle.empty:
+        ui.secao('Controle em números: portão × câmeras')
+        for area, grupo in controle.groupby('area'):
+            longo = grupo.melt(id_vars='horario', value_vars=['fileiras', 'linha'],
+                               var_name='contagem', value_name='carros')
+            longo['contagem'] = longo['contagem'].map({'fileiras': 'câmeras (fileiras)',
+                                                       'linha': 'portão (entradas − saídas)'})
+            figura = px.line(longo, x='horario', y='carros', color='contagem', line_shape='hv',
+                             labels={'horario': '', 'carros': 'carros na área', 'contagem': ''},
+                             title=f'Área {area}')
+            for x in grupo.loc[grupo['corrigido'], 'horario']:
+                figura.add_vline(x=x, line_dash='dash', line_color='#d97706')
+            figura.add_vline(x=hora, line_dash='dot', line_color='#94a3b8')
+            figura.update_layout(height=320, margin=dict(l=0, r=0, t=40, b=0),
+                                 legend=dict(orientation='h', yanchor='top', y=-0.15, x=0))
+            with st.container(border=True):
+                st.plotly_chart(figura, width='stretch')
+        st.caption('O contador do portão começa com o número das câmeras e soma entradas e subtrai saídas. '
+                   'Linhas laranjas: momentos em que ele foi acertado pelas câmeras (diferença de mais de '
+                   f'{sistema.TOLERANCIA_LINHA} carros por {sistema.MINUTOS_PARA_CORRIGIR} minutos).')
 
     janelas = sistema.passagens_por_janela('15min')
     if not janelas.empty:

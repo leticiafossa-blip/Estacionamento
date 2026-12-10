@@ -151,3 +151,8 @@ Por baixo:
 7. **Vagas livres** = capacidade − ocupadas.
 8. **Entradas/saídas**: o mesmo rastreamento detecta quando a base do carro cruza uma linha;
    o lado do "ponto de dentro" define se foi entrada ou saída (cada carro conta uma vez por linha).
+   Sentidos opostos na mesma linha em até 3 s são o mesmo carro (troca de número do rastreador).
+9. **Portão + fileiras**: nas áreas com linha, um contador começa com o número das fileiras e soma
+   entradas/subtrai saídas; se divergir das fileiras por mais de 3 carros durante 3 minutos, é corrigido
+   por elas. O painel do guarda mostra o bloco "Portão" e o gráfico "Controle em números". Hoje só a
+   frente da A/B (câmera A/B 1) tem linha.

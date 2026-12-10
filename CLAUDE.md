@@ -29,8 +29,17 @@ implementação 20%, apresentação 10%, trabalho em equipe 20%. Roteiro do rela
   Vídeos longos (24 h) são lidos só nos quadros-chave (PyAV, `modo='chave'`).
 - Zoom na fileira do fundo da C Esc. (recorta, amplia 3× e detecta de novo): passou de 3–4 para 8–11 carros.
   Na C Rampa o zoom piora (carros grandes); lá o problema é o poste ofuscando a fileira da frente à noite.
-- Entradas/saídas por linha de portão existem no código, mas **nenhuma linha foi marcada** (não se sabe quais
-  câmeras veem os portões).
+- Entradas/saídas por linha de portão: **uma linha marcada, na A/B 1** ("Entrada A/B (frente)", ao lado da
+  placa LOTADO; 10/12/2026). A/B 1 reprocessada a 1 imagem/s (resultado anterior em
+  `dados_backup\ab1_antes_linha`). Conferido no vídeo: 6 passagens reais 18:00–19:00 (saídas 18:05, 18:11,
+  18:30; entradas 18:23, 18:31, 18:36), todas contadas; às 18:23 o rastreador trocou o ID e gerou saída+entrada,
+  resolvido por `sistema._limpar_passagens` (sentidos opostos em ≤ 3 s = mesmo carro, vale o último).
+  As outras câmeras não mostram um portão claro; a A/B provavelmente tem um 2º acesso no fundo (lado da A/B 2),
+  sem linha.
+- Linha + fileiras juntas (`sistema.controle_por_linha`, `portao_ate`): contador começa no número das fileiras,
+  soma entradas/subtrai saídas e é corrigido pelas fileiras se divergir > 3 carros por 3 min seguidos (1 correção
+  às 18:16 na A/B). O número de vagas livres do site continua vindo das fileiras; a linha aparece no painel do
+  guarda (bloco "Portão da Área A/B" na Visão geral, gráfico "Controle em números" no Histórico).
 
 **Dados e relógio**
 - Vídeos: cortes de 1 h de 27/08/2026, 18:00–19:00 (`videos\<câmera>\corte_chXX.mp4`: ch87 A/B 1, ch88 A/B 2,
@@ -95,7 +104,7 @@ implementação 20%, apresentação 10%, trabalho em equipe 20%. Roteiro do rela
 - Projeto enviado ao GitHub (commits `459401b` e `d389812`, 26/11). `videos/`, `dados_backup/` e `*.zip` ficam fora
   do Git (`.gitignore`); `dados/` (251 MB) e `demo/` (99 MB) foram enviados.
 - Limitações conhecidas: contagem por fileira com erro de 1 a 2 carros em fileiras distantes/encobertas; A/B
-  depende de capacidades estimadas; dia × noite só na H 3; nenhuma linha de entrada/saída marcada; sem número
+  depende de capacidades estimadas; dia × noite só na H 3; linha de portão só na frente da A/B; sem número
   de acerto medido (gabarito manual nunca foi feito).
 
 ## Próximos passos
@@ -103,7 +112,7 @@ implementação 20%, apresentação 10%, trabalho em equipe 20%. Roteiro do rela
    vira uma linha em `CASOS` no `verificar.py`; rodar a verificação depois de qualquer mudança.
 2. O grupo preencher `avaliacao/planilha_contagem.csv` e rodar `python gerar_slides.py` para o acerto.
 3. Escrever o relatório com `ROTEIRO_RELATORIO.md` e preparar a apresentação (demo ao vivo + plano B gravado).
-4. Opcionais: contador por linha na A/B (falta saber se só há uma entrada), mapear fileiras equivalentes entre
+4. Opcionais: confirmar com a Leticia se a A/B tem outro acesso no fundo (e se alguma câmera o vê), mapear fileiras equivalentes entre
    A/B 1 e A/B 2, previsão de lotação, QR Code para a tela do aluno.
 5. Pendências da Leticia: apagar `C:\kaggle` (criado por engano num teste antigo) e, quando quiser, a cópia de
    Downloads.

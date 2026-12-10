@@ -191,8 +191,25 @@ def ocupacao():
     return _ler('ocupacao.csv', _assinatura('ocupacao.csv'))
 
 
+def _limpar_passagens(df, janela_s=3):
+    """Tira passagens duplicadas pela troca de número do rastreador.
+
+    Às vezes o rastreador perde o carro bem em cima da linha e o reencontra com
+    outro número: o mesmo carro gera "saída" e "entrada" com 1 s de diferença
+    (A/B 1, 18:23 — no vídeo, só uma entrada). Sentidos opostos na mesma linha
+    em até `janela_s` segundos são o mesmo carro, e vale o último sentido.
+    """
+    if df.empty:
+        return df
+    df = df.sort_values(['camera_id', 'linha', 'tempo_s']).reset_index(drop=True)
+    proximo = df.groupby(['camera_id', 'linha']).shift(-1)
+    duplicada = ((proximo['tempo_s'] - df['tempo_s'] <= janela_s)
+                 & (proximo['sentido'] != df['sentido']) & proximo['sentido'].notna())
+    return df[~duplicada].reset_index(drop=True)
+
+
 def eventos():
-    return _ler('eventos.csv', _assinatura('eventos.csv'))
+    return _limpar_passagens(_ler('eventos.csv', _assinatura('eventos.csv')))
 
 
 def intervalo():
@@ -435,6 +452,88 @@ def passagens_por_janela(frequencia='15min'):
         return df
     return (df.set_index('horario').groupby('sentido').resample(frequencia).size()
             .rename('veiculos').reset_index())
+
+
+# ---------------------------------------------------------------------------
+# Linha do portão + fileiras: as duas contagens juntas
+# ---------------------------------------------------------------------------
+# A linha conta quem ENTRA e quem SAI; as fileiras contam quantos carros estão
+# PARADOS agora. Juntas: o contador da linha começa com o número das fileiras e
+# soma entradas/subtrai saídas. Se ele se afastar das fileiras por mais de
+# TOLERANCIA_LINHA carros durante MINUTOS_PARA_CORRIGIR minutos seguidos (um
+# carro que passou sem ser visto, ou entrou por outro acesso), é corrigido
+# pelas fileiras. Assim o erro da linha não se acumula para sempre.
+TOLERANCIA_LINHA = 3
+MINUTOS_PARA_CORRIGIR = 3
+
+
+def areas_com_linha():
+    """Áreas que têm pelo menos uma câmera com linha de portão."""
+    return sorted({c.get('area') for c in listar_cameras().values() if c.get('linhas')})
+
+
+@st.cache_data(show_spinner=False)
+def _controle_por_linha(assinatura_ocupacao, assinatura_eventos, inicio, fim):
+    passagens = eventos()
+    areas = areas_com_linha()
+    if passagens.empty or not areas:
+        return pd.DataFrame()
+    minutos = pd.date_range(inicio.replace(second=0), fim, freq='1min')
+    linhas = []
+    for area in areas:
+        do_portao = passagens[passagens['area'] == area]
+        contador, fora, correcoes = None, 0, 0
+        anterior = minutos[0]
+        for minuto in minutos:
+            resumo = por_area(estado_em(minuto))
+            resumo = resumo[resumo['area'] == area] if not resumo.empty else resumo
+            if resumo.empty:
+                continue
+            fileiras = int(resumo['ocupadas'].iloc[0])
+            capacidade = int(resumo['capacidade'].iloc[0])
+            janela = do_portao[(do_portao['horario'] > anterior) & (do_portao['horario'] <= minuto)]
+            entradas = int((janela['sentido'] == 'ENTRADA').sum())
+            saidas = int((janela['sentido'] == 'SAIDA').sum())
+            anterior = minuto
+            corrigido = False
+            if contador is None:
+                contador = fileiras
+            else:
+                contador = min(max(contador + entradas - saidas, 0), capacidade)
+                fora = fora + 1 if abs(contador - fileiras) > TOLERANCIA_LINHA else 0
+                if fora >= MINUTOS_PARA_CORRIGIR:
+                    contador, fora, corrigido = fileiras, 0, True
+                    correcoes += 1
+            linhas.append(dict(horario=minuto, area=area, capacidade=capacidade, fileiras=fileiras,
+                               linha=contador, entradas=entradas, saidas=saidas, corrigido=corrigido))
+    return pd.DataFrame(linhas)
+
+
+def controle_por_linha():
+    """Minuto a minuto, por área com linha: carros pelas fileiras e pelo contador da linha.
+
+    Colunas: horario, area, capacidade, fileiras, linha, entradas, saidas
+    (no minuto) e corrigido (True quando o contador foi acertado pelas fileiras).
+    """
+    janela = janela_gravada()
+    if janela is None:
+        return pd.DataFrame()
+    return _controle_por_linha(_assinatura('ocupacao.csv'), _assinatura('eventos.csv'), *janela)
+
+
+def portao_ate(horario):
+    """{area: dict(entradas, saidas, linha, fileiras, correcoes)} até o horário, só áreas com linha."""
+    df = controle_por_linha()
+    if df.empty:
+        return {}
+    df = df[df['horario'] <= horario]
+    resultado = {}
+    for area, grupo in df.groupby('area'):
+        ultimo = grupo.iloc[-1]
+        resultado[area] = dict(entradas=int(grupo['entradas'].sum()), saidas=int(grupo['saidas'].sum()),
+                               linha=int(ultimo['linha']), fileiras=int(ultimo['fileiras']),
+                               capacidade=int(ultimo['capacidade']), correcoes=int(grupo['corrigido'].sum()))
+    return resultado
 
 
 def melhores_setores(estado, n=3):

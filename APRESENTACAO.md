@@ -39,13 +39,17 @@ Formato "o que aconteceu → o que mudou". Escolha 4 ou 5:
 - **Zoom na fileira distante** (C Esc.): de 3–4 para 8–11 carros encontrados.
 - **Câmeras do mesmo lugar** (A/B 1 e A/B 2): o número da área junta as duas, sem contar em dobro.
 - **Lugares que não são vaga**: o grupo apontou e eles saíram da contagem.
+- **Linha do portão + fileiras**: a linha na entrada da A/B conta quem entra e sai (6 passagens entre 18h e 19h,
+  todas conferidas no vídeo). O contador começa com o número das câmeras e é corrigido por elas quando diverge,
+  para o erro não acumular (1 correção, provavelmente carros entrando por outro acesso).
 
 ## Demonstração no site (critério 4) — ~4 minutos
 Antes: deixe o site aberto (`iniciar_site.bat`) e já tenha passado por todas as páginas uma vez.
 1. **Vagas agora** (tela do aluno): total de vagas livres, "melhor opção" e a planta colorida.
    O "~" é porque parte das vagas fica fora da visão das câmeras e é estimada.
-2. **Painel do guarda**: "Direcionar para", as 7 câmeras no mesmo horário (aba Câmeras) e o dia inteiro
-   da área H (aba Histórico).
+2. **Painel do guarda**: "Direcionar para"; o bloco **Portão da Área A/B** (entradas, saídas e o contador do
+   portão comparado com as câmeras); as 7 câmeras no mesmo horário, com a linha do portão desenhada na A/B 1
+   (aba Câmeras); o dia inteiro da área H e o gráfico "Controle em números: portão × câmeras" (aba Histórico).
 3. **O estacionamento mudando**: em **Câmeras e vídeos → ⏱️ Relógio do site**, começar às 18:00 em **30×**
    e voltar ao painel. A planta e os números mudam sozinhos (1 hora em 2 minutos). "Congelado" para a tela
    num horário, para explicar com calma. Depois, **Voltar ao tempo real**.
@@ -60,9 +64,9 @@ Antes: deixe o site aberto (`iniciar_site.bat`) e já tenha passado por todas as
 - Contagem por fileira: em fileiras distantes ou encobertas, erro de 1 a 2 carros.
 - Parte das vagas fica fora da visão e é estimada.
 - Só a H 3 tem o dia inteiro; as outras câmeras, 18h–19h de 27/08/2026.
-- Entradas e saídas pelos portões ainda não são contadas.
+- Entradas e saídas: só a frente da A/B tem linha; os outros acessos não aparecem nas câmeras.
 - Próximos passos: ligar nas câmeras ao vivo (o computador já dá conta de 7 câmeras a 1 imagem a cada 3 s),
-  contar entradas e saídas nos portões, treinar o modelo com imagens do próprio SENAI.
+  linhas em todos os portões, treinar o modelo com imagens do próprio SENAI.
 
 ## Slide 7 — Organização da equipe (critério 6)
 Quem fez o quê (calibração, contagem no local das 170 vagas, contagem de acerto, testes, relatório, slides).
