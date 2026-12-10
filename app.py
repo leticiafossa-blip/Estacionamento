@@ -17,13 +17,11 @@ guarda = st.Page('paginas/guarda.py', title='Painel do guarda', icon=':material/
 demo = st.Page('paginas/demonstracao.py', title='Detecção ao vivo', icon=':material/videocam:')
 videos = st.Page('paginas/videos.py', title='Câmeras e vídeos', icon=':material/settings:')
 imagem = st.Page('paginas/imagem.py', title='Testar imagem', icon=':material/image_search:')
-roteiro = st.Page('paginas/roteiro.py', title='Roteiro da apresentação', icon=':material/co_present:')
-como = st.Page('paginas/como_funciona.py', title='Como funciona', icon=':material/schema:')
 
 pagina = st.navigation({
     'Público': [aluno],
     'Operação': [guarda],
-    'Apresentação': [roteiro, demo, como],
+    'Demonstração': [demo],
     'Administração': [videos, imagem],
 })
 

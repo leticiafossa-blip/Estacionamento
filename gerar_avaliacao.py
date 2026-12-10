@@ -1,8 +1,8 @@
 """Kit para medir o acerto do sistema: fotos com as fileiras numeradas + planilha.
 
 O grupo conta à mão os carros estacionados em cada fileira e preenche a
-planilha. O site (página "Como funciona") compara com a contagem do sistema e
-mostra o erro médio, separado por câmera e por dia/noite.
+planilha. Depois, `python gerar_slides.py` compara com a contagem do sistema e
+gera o erro médio (por câmera e por dia/noite) para os slides e o relatório.
 
     python gerar_avaliacao.py            # cria avaliacao/fotos e avaliacao/planilha_contagem.csv
     python gerar_avaliacao.py --refazer  # apaga e gera de novo (perde o que foi preenchido!)
@@ -96,7 +96,7 @@ def main():
             '   (imagem escura, tudo encoberto), deixe em branco.\n'
             '4. Escreva seu nome em avaliador. Dá para dividir as fotos entre o grupo.\n'
             '5. Salve no MESMO arquivo e formato (CSV). Não mude os nomes das colunas.\n'
-            '6. Abra o site em Apresentação > Como funciona: o acerto aparece sozinho.\n')
+            '6. No terminal, rode: python gerar_slides.py  (gera o acerto e os gráficos na pasta slides).\n')
     print(f'{numero} fotos e {len(planilha)} fileiras para contar em {sistema.PASTA_AVALIACAO}')
     return 0
 

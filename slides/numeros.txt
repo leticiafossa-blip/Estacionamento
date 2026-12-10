@@ -1,0 +1,21 @@
+Números do projeto
+  câmeras: 7 (áreas H, A/B e C)
+  vagas monitoradas: 170
+  fileiras calibradas: 17
+  vídeo analisado: 11,6 h (13108 imagens)
+
+Dia × noite (H 3): pico de 75% às 20:00; madrugada em média 5%.
+
+Acerto (2 fileira(s) em 1 foto(s), contadas à mão pelo grupo):
+  erro médio por fileira: 1,0 carro
+  fileiras com contagem exata: 50%
+  erro de até 1 carro: 50%
+  tendência: -1,0 (negativo = o sistema perde carros)
+
+Por período:
+  noite: 2 fileiras, erro médio 1,0, 50% exatas
+
+Por câmera:
+  Estac. H 3: 2 fileiras, erro médio 1,0, 50% exatas
+
+Quem contou: Leticia (1 foto(s))

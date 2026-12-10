@@ -20,16 +20,15 @@ python -m streamlit run app.py
 | **Vagas agora** | Alunos | Total de vagas livres, melhor opção, cartões por área (H, A/B, C) e como o estacionamento enche ao longo do dia |
 | **Painel do guarda** | Guardas | Vagas livres, entradas/saídas, saldo, para onde direcionar o carro, imagens de todas as câmeras e gráficos do dia |
 | **Vídeos e câmeras** | Equipe | Enviar o vídeo de cada câmera, informar o horário de início, calibrar setores e linhas **clicando na imagem**, processar e importar resultados |
-| **Roteiro da apresentação** | Apresentação | Botões do relógio do site (ao vivo, 30× mais rápido, congelar num horário), o passo a passo da demonstração com links e a lista de conferência antes da sala |
-| **Como funciona** | Apresentação | O caminho vídeo → YOLO → fileiras → vagas, as decisões tomadas a partir dos testes, o gráfico dia × noite da H 3, o acerto medido pelo grupo e as limitações |
 | **Detecção ao vivo** | Apresentação | O vídeo rodando e o modelo detectando os carros ao vivo, com setores, caixas e vagas livres; ou o vídeo já anotado (plano B) |
 | **Testar imagem** | Equipe | Envia uma foto e vê a ocupação na hora |
 
 As telas de **aluno** e **guarda** funcionam como um painel ao vivo: não têm controle de horário e se
 atualizam sozinhas a cada 10 s. Como o sistema usa **gravações**, o "agora" é o horário real quando ele
 cai dentro das gravações; fora disso, a gravação é reproduzida em tempo real e recomeça no fim.
-Para a apresentação, use os botões de **Apresentação → Roteiro da apresentação** (acelerar, congelar,
-voltar ao ao vivo). O ajuste fino continua em **Vídeos e câmeras → Relógio do site**.
+Para a demonstração (começar às 18:00, acelerar, congelar num horário, voltar ao tempo real), use
+**Câmeras e vídeos → Relógio do site**. O roteiro da apresentação (slides + demonstração) está em
+`APRESENTACAO.md`.
 
 ## Passo a passo para as 7 câmeras
 
@@ -73,14 +72,22 @@ python gerar_avaliacao.py
 
 Cria `avaliacao/fotos` (32 fotos: 4 por câmera entre 18h e 19h e mais 4 de dia na H 3, com as fileiras
 numeradas e sem a contagem do sistema) e `avaliacao/planilha_contagem.csv`. O grupo preenche
-`carros_contados` e `avaliador` no Excel e salva no mesmo arquivo; a aba **Resultados** de **Como
-funciona** mostra o erro médio, por câmera e por dia/noite, e quem contou. Instruções em
+`carros_contados` e `avaliador` no Excel e salva no mesmo arquivo. Instruções em
 `avaliacao/COMO_PREENCHER.txt`. `--refazer` gera de novo (apaga o que foi preenchido).
+
+## Material para os slides
+
+```bash
+python gerar_slides.py
+```
+
+Cria `slides/dia_noite_h3.png` (ocupação da H 3 no dia inteiro), `slides/acerto.png` (contagem manual ×
+sistema) e `slides/numeros.txt` (números do projeto, erro médio por câmera e por dia/noite, quem contou).
 
 ## Demonstração em sala
 
 Não é preciso levar os vídeos grandes: a demonstração usa trechos de 90 s (`demo/`, ~80 MB no total).
-- **Detecção ao vivo** (menu *Apresentação*): roda o modelo agora sobre o vídeo. Em um computador comum
+- **Detecção ao vivo** (menu *Demonstração*): roda o modelo agora sobre o vídeo. Em um computador comum
   faz de 2 a 4 análises por segundo; dá para trocar o modelo, a resolução e as análises por segundo.
 - **Vídeo já anotado**: o mesmo resultado, gravado antes (`demo/<camera>_anotado.mp4`). Toca na hora,
   sem depender do computador. Use como plano B.

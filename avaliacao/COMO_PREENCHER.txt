@@ -9,4 +9,4 @@ Medir o acerto do sistema
    (imagem escura, tudo encoberto), deixe em branco.
 4. Escreva seu nome em avaliador. Dá para dividir as fotos entre o grupo.
 5. Salve no MESMO arquivo e formato (CSV). Não mude os nomes das colunas.
-6. Abra o site em Apresentação > Como funciona: o acerto aparece sozinho.
+6. No terminal, rode: python gerar_slides.py  (gera o acerto e os gráficos na pasta slides).

@@ -58,15 +58,14 @@ implementação 20%, apresentação 10%, trabalho em equipe 20%. Roteiro do rela
 
 **Site (Streamlit 1.64: app.py, sistema.py, ui.py, mapa.py, paginas/)**
 - Público: **Vagas agora** (aluno). Operação: **Painel do guarda** (abas Visão geral, Câmeras, Histórico).
-  Apresentação: **Roteiro da apresentação** (`paginas/roteiro.py`: botões ao vivo / 30× / congelar, passo a
-  passo com links, lista antes da sala), **Detecção ao vivo** (trechos de 90 s em `demo\`, e vídeo já anotado
-  como plano B) e **Como funciona** (`paginas/como_funciona.py`: fluxo, decisões, dia × noite da H 3, acerto,
-  limitações; números lidos dos dados).
+  Demonstração: **Detecção ao vivo** (trechos de 90 s em `demo\`, e vídeo já anotado como plano B).
+  **A apresentação é feita nos slides, não no site** (decisão da Leticia em 10/12): nada de páginas de
+  roteiro, "como funciona" ou avaliação no menu. O site é só o produto.
   Administração: **Câmeras e vídeos** (calibração por clique, processar, relógio do site, importar `dados.zip`)
   e **Testar imagem**. A página Avaliação (`paginas/avaliacao.py`) foi tirada do menu a pedido da Leticia.
 - Sem controle de horário nas telas públicas: o site mostra "ao vivo" (hora real se cair em 18–19 h, senão
-  reproduz a gravação em tempo real em loop) e se atualiza a cada 10 s. Ajuste para ensaio em
-  Câmeras e vídeos → ⏱️ Relógio do site.
+  reproduz a gravação em tempo real em loop) e se atualiza a cada 10 s. Controle da demonstração em
+  Câmeras e vídeos → ⏱️ Relógio do site (início, velocidade 1–60× ou congelado, voltar ao tempo real).
 - Planta do campus redesenhada em SVG (`mapa.py`), modos claro e escuro, visual "profissional" aprovado.
 - O painel tira a imagem direto do vídeo no segundo do relógio do site; sem gravação naquele horário, mostra a
   última imagem com aviso.
@@ -74,8 +73,10 @@ implementação 20%, apresentação 10%, trabalho em equipe 20%. Roteiro do rela
 ## Melhorias de 10/12/2026 (foco na apresentação)
 - Cópia do estado anterior: pasta `..\copia_2026-12-10_antes-das-melhorias` (sem vídeos) e tag Git
   `antes-melhorias-2026-12-10`.
-- Novas páginas Roteiro da apresentação e Como funciona (seção Apresentação do menu).
-- Relógio do site aceita velocidade 0 (congelado); `sistema.modo_relogio()`.
+- Criadas e depois REMOVIDAS do site as páginas Roteiro e Como funciona: a Leticia quer a apresentação nos
+  slides. O conteúdo foi para `APRESENTACAO.md` (roteiro slide a slide + demonstração) e para
+  `python gerar_slides.py` (pasta `slides/`: `dia_noite_h3.png`, `acerto.png`, `numeros.txt`).
+- Relógio do site aceita velocidade 0 (congelado) e tem botão "Voltar ao tempo real"; `sistema.modo_relogio()`.
 - Kit de acerto: `python gerar_avaliacao.py` → `avaliacao/fotos` (32 fotos) + `avaliacao/planilha_contagem.csv`
   (76 fileiras). `sistema.resultado_avaliacao()` junta a planilha preenchida e o antigo `dados/avaliacao.csv`
   e compara com a contagem do sistema no mesmo segundo do vídeo. A planilha ainda não foi preenchida.
@@ -100,7 +101,7 @@ implementação 20%, apresentação 10%, trabalho em equipe 20%. Roteiro do rela
 ## Próximos passos
 1. Ver com a Leticia o que ela notou de novo no site (ela vinha apontando casos câmera a câmera). Cada caso novo
    vira uma linha em `CASOS` no `verificar.py`; rodar a verificação depois de qualquer mudança.
-2. O grupo preencher `avaliacao/planilha_contagem.csv`; o acerto aparece em Como funciona → Resultados.
+2. O grupo preencher `avaliacao/planilha_contagem.csv` e rodar `python gerar_slides.py` para o acerto.
 3. Escrever o relatório com `ROTEIRO_RELATORIO.md` e preparar a apresentação (demo ao vivo + plano B gravado).
 4. Opcionais: contador por linha na A/B (falta saber se só há uma entrada), mapear fileiras equivalentes entre
    A/B 1 e A/B 2, previsão de lotação, QR Code para a tela do aluno.
@@ -121,6 +122,7 @@ Depois de mudar `sistema.py`/`estacionamento.py`, reinicie o Streamlit (ele nem 
 - Uma câmera: `python processar.py ...` (ver `--help`; `--modo auto|todos|chave`, `--foto-s`, `--refazer-relogio`).
 - Conferir os casos validados: `python verificar.py`.
 - Kit de contagem para medir o acerto: `python gerar_avaliacao.py`.
+- Gráficos e números para os slides: `python gerar_slides.py`.
 - Trechos da demo: `python gerar_demo.py` (`--anotar --cameras ab1 ab2 ...`).
 
 ## Histórico
