@@ -542,6 +542,86 @@ def horario_atual():
     return inicio_janela + timedelta(seconds=int(posicao))
 
 
+def modo_relogio():
+    """Descrição curta do relógio atual, para a página de apresentação."""
+    ajuste = ajuste_relogio()
+    if ajuste['velocidade'] == 0:
+        return 'Congelado'
+    if ajuste['velocidade'] > 1:
+        return f"{ajuste['velocidade']}× mais rápido"
+    return 'Ao vivo'
+
+
+# ---------------------------------------------------------------------------
+# Avaliação do acerto (contagem manual feita pelo grupo, fora do site)
+# ---------------------------------------------------------------------------
+# gerar_avaliacao.py exporta fotos com as fileiras numeradas e uma planilha;
+# o grupo preenche quantos carros vê em cada fileira. Aqui as contagens são
+# comparadas com o que o sistema mostrava no mesmo instante.
+PASTA_AVALIACAO = os.path.join(RAIZ, 'avaliacao')
+PLANILHA_AVALIACAO = os.path.join(PASTA_AVALIACAO, 'planilha_contagem.csv')
+
+
+def contagem_do_sistema(id_camera, tempo_s):
+    """{fileira: carros que o sistema contava} no registro mais próximo do segundo do vídeo."""
+    df = ocupacao()
+    df = df[df['camera_id'] == id_camera]
+    if df.empty:
+        return {}
+    instante = df.loc[(df['tempo_s'] - tempo_s).abs().idxmin(), 'tempo_s']
+    linhas = df[df['tempo_s'] == instante]
+    return dict(zip(linhas['setor'], linhas['ocupadas']))
+
+
+def _ler_planilha(caminho):
+    # A planilha pode ter sido salva pelo Excel em português (separador ;)
+    # ou com vírgula; o sep=None descobre sozinho
+    for codificacao in ('utf-8-sig', 'cp1252'):
+        try:
+            return pd.read_csv(caminho, sep=None, engine='python', encoding=codificacao)
+        except UnicodeDecodeError:
+            continue
+    return pd.DataFrame()
+
+
+def resultado_avaliacao():
+    """Contagens manuais preenchidas, com a contagem do sistema e o erro.
+
+    Colunas: avaliador, camera_id, camera, tempo_s, horario, setor, real,
+    sistema, erro (sistema − real), erro_abs, periodo ('dia'/'noite').
+    """
+    partes = []
+    if os.path.exists(PLANILHA_AVALIACAO):
+        p = _ler_planilha(PLANILHA_AVALIACAO)
+        if 'carros_contados' in p.columns:
+            p = p.rename(columns={'carros_contados': 'real'})
+            partes.append(p[['avaliador', 'camera_id', 'tempo_s', 'horario', 'setor', 'real']])
+    antigo = os.path.join(PASTA_DADOS, 'avaliacao.csv')  # contagens da antiga página Avaliação
+    if os.path.exists(antigo):
+        partes.append(pd.read_csv(antigo)[['avaliador', 'camera_id', 'tempo_s', 'horario', 'setor', 'real']])
+    if not partes:
+        return pd.DataFrame()
+    df = pd.concat(partes, ignore_index=True)
+    df['real'] = pd.to_numeric(df['real'], errors='coerce')
+    df = df.dropna(subset=['real'])
+    if df.empty:
+        return df
+    cameras = listar_cameras()
+    df = df[df['camera_id'].isin(cameras)].copy()
+    df['avaliador'] = df['avaliador'].fillna('(sem nome)').astype(str).str.strip().replace('', '(sem nome)')
+    df['camera'] = df['camera_id'].map(lambda i: cameras[i]['camera'])
+    sistema_por_foto = {(c, t): contagem_do_sistema(c, t)
+                        for c, t in df[['camera_id', 'tempo_s']].drop_duplicates().itertuples(index=False)}
+    df['sistema'] = [sistema_por_foto[(c, t)].get(s) for c, t, s in
+                     zip(df['camera_id'], df['tempo_s'], df['setor'])]
+    df = df.dropna(subset=['sistema'])
+    df['erro'] = df['sistema'] - df['real']
+    df['erro_abs'] = df['erro'].abs()
+    hora = pd.to_datetime(df['horario']).dt.hour
+    df['periodo'] = np.where((hora >= 18) | (hora < 6), 'noite', 'dia')
+    return df
+
+
 def atualizar_sozinho():
     """Recarrega a página a cada ATUALIZAR_A_CADA_S segundos, como um painel ao vivo."""
     st.session_state['ultima_atualizacao'] = time.time()

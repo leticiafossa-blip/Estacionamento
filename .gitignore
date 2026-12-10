@@ -12,3 +12,6 @@ __pycache__/
 *.zip
 dados/**/progresso.json
 .venv/
+
+# Relógio do site ajustado na hora (estado local, não é configuração)
+dados/relogio_site.json

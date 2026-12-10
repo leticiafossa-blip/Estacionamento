@@ -58,7 +58,10 @@ implementação 20%, apresentação 10%, trabalho em equipe 20%. Roteiro do rela
 
 **Site (Streamlit 1.64: app.py, sistema.py, ui.py, mapa.py, paginas/)**
 - Público: **Vagas agora** (aluno). Operação: **Painel do guarda** (abas Visão geral, Câmeras, Histórico).
-  Demonstração: **Detecção ao vivo** (trechos de 90 s em `demo\`, e vídeo já anotado como plano B).
+  Apresentação: **Roteiro da apresentação** (`paginas/roteiro.py`: botões ao vivo / 30× / congelar, passo a
+  passo com links, lista antes da sala), **Detecção ao vivo** (trechos de 90 s em `demo\`, e vídeo já anotado
+  como plano B) e **Como funciona** (`paginas/como_funciona.py`: fluxo, decisões, dia × noite da H 3, acerto,
+  limitações; números lidos dos dados).
   Administração: **Câmeras e vídeos** (calibração por clique, processar, relógio do site, importar `dados.zip`)
   e **Testar imagem**. A página Avaliação (`paginas/avaliacao.py`) foi tirada do menu a pedido da Leticia.
 - Sem controle de horário nas telas públicas: o site mostra "ao vivo" (hora real se cair em 18–19 h, senão
@@ -67,6 +70,19 @@ implementação 20%, apresentação 10%, trabalho em equipe 20%. Roteiro do rela
 - Planta do campus redesenhada em SVG (`mapa.py`), modos claro e escuro, visual "profissional" aprovado.
 - O painel tira a imagem direto do vídeo no segundo do relógio do site; sem gravação naquele horário, mostra a
   última imagem com aviso.
+
+## Melhorias de 10/12/2026 (foco na apresentação)
+- Cópia do estado anterior: pasta `..\copia_2026-12-10_antes-das-melhorias` (sem vídeos) e tag Git
+  `antes-melhorias-2026-12-10`.
+- Novas páginas Roteiro da apresentação e Como funciona (seção Apresentação do menu).
+- Relógio do site aceita velocidade 0 (congelado); `sistema.modo_relogio()`.
+- Kit de acerto: `python gerar_avaliacao.py` → `avaliacao/fotos` (32 fotos) + `avaliacao/planilha_contagem.csv`
+  (76 fileiras). `sistema.resultado_avaliacao()` junta a planilha preenchida e o antigo `dados/avaliacao.csv`
+  e compara com a contagem do sistema no mesmo segundo do vídeo. A planilha ainda não foi preenchida.
+- Decidido NÃO fazer: QR Code (o site roda no notebook, os celulares da sala provavelmente não alcançam) e
+  previsão de lotação (só 1 h de dados com todas as câmeras; pouco confiável).
+- Observação: nas fotos de dia da H 3, o horário calculado pode diferir alguns minutos do relógio gravado na
+  imagem (trechos sem gravação); a comparação usa o segundo do vídeo, então o acerto não é afetado.
 
 ## Estado atual (26/11/2026, último trabalho registrado)
 - As 7 câmeras estão calibradas e processadas (18:00–19:00; H 3 com o dia inteiro, 00:14–22:23).
@@ -84,7 +100,7 @@ implementação 20%, apresentação 10%, trabalho em equipe 20%. Roteiro do rela
 ## Próximos passos
 1. Ver com a Leticia o que ela notou de novo no site (ela vinha apontando casos câmera a câmera). Cada caso novo
    vira uma linha em `CASOS` no `verificar.py`; rodar a verificação depois de qualquer mudança.
-2. Medir o acerto para o relatório (contar carros à mão em ~30 fotos e comparar), mesmo fora do site.
+2. O grupo preencher `avaliacao/planilha_contagem.csv`; o acerto aparece em Como funciona → Resultados.
 3. Escrever o relatório com `ROTEIRO_RELATORIO.md` e preparar a apresentação (demo ao vivo + plano B gravado).
 4. Opcionais: contador por linha na A/B (falta saber se só há uma entrada), mapear fileiras equivalentes entre
    A/B 1 e A/B 2, previsão de lotação, QR Code para a tela do aluno.
@@ -104,6 +120,7 @@ Depois de mudar `sistema.py`/`estacionamento.py`, reinicie o Streamlit (ele nem 
 - Processar todas as câmeras prontas: `python processar_tudo.py` (`--refazer` para refazer).
 - Uma câmera: `python processar.py ...` (ver `--help`; `--modo auto|todos|chave`, `--foto-s`, `--refazer-relogio`).
 - Conferir os casos validados: `python verificar.py`.
+- Kit de contagem para medir o acerto: `python gerar_avaliacao.py`.
 - Trechos da demo: `python gerar_demo.py` (`--anotar --cameras ab1 ab2 ...`).
 
 ## Histórico
