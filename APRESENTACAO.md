@@ -3,7 +3,7 @@
 Slides: artefato **Estacionamento Inteligente — apresentação** (link no Claude; dá para apresentar direto ou baixar em PowerPoint/PDF).
 Imagens dos slides: pasta `slides/` (`fotos/` = imagens tiradas dos vídeos; `site_*.png` = telas do site; gráficos `.png`).
 
-Tempo total: cerca de 16 minutos (sem a demonstração, ~12). Cada slide abaixo tem o que falar; o mesmo texto está nas notas do apresentador.
+Tempo total: cerca de 12 minutos (16 slides). Cada slide abaixo tem o que falar; o mesmo texto está nas notas do apresentador.
 
 Itens para preencher antes: nomes do grupo (capa e equipe), erro médio do acerto (slide Resultados, depois da planilha de contagem).
 
@@ -47,17 +47,17 @@ Por que usar as duas? A linha sozinha acumula erro: se um carro passa sem ser vi
 ## 13. Uma tela para o aluno, outra para o guarda  (0:30)
 O resultado é um site com cara de produto. À esquerda, a tela do aluno, que poderia ficar num totem na entrada ou no celular. À direita, o painel do guarda: em cima os números gerais, depois "direcionar para", com as fileiras que têm vaga, e a tabela de todas as câmeras. Há também uma aba com as imagens das sete câmeras no mesmo horário e outra com o histórico. Agora vamos mostrar funcionando.
 
-## 14. Agora, ao vivo  (4:00)
-Troque para o site. Siga a ordem: 1) Vagas agora: total, melhor opção, mapa; explique o "~" das vagas estimadas. 2) Painel do guarda: Direcionar para, bloco Portão da Área A/B, aba Câmeras com a linha azul na A/B 1, aba Histórico. 3) Configurar câmeras, Relógio do site: começar às 18:00 em 30× e voltar ao painel; os números mudam sozinhos. No fim, Voltar ao tempo real. 4) Detecção dos carros: Estac. H 2 ou C Esc., Iniciar; se estiver lento, modo Vídeo já anotado. Cerca de 4 minutos.
-
-## 15. O que o sistema já processou  (0:40)
+## 14. O que o sistema já processou  (0:40)
 Em números: sete câmeras calibradas, dezessete fileiras e 170 vagas, quase doze horas de vídeo analisadas, mais de treze mil imagens. Guardamos nove situações que conferimos olhando a imagem, e a cada mudança rodamos de novo para garantir que continuam certas. O portão contou as seis passagens. [Preencher: erro médio por fileira e percentual de fileiras exatas, da planilha de contagem do grupo. Dizer quem contou.]
 
-## 16. O que ainda falta para usar de verdade  (0:40)
+## 15. O que ainda falta para usar de verdade  (0:40)
 Somos honestos sobre os limites. Em fileiras muito distantes ou encobertas o erro é de um ou dois carros. Algumas vagas não aparecem em nenhuma câmera e são estimadas pela taxa das que aparecem. Só a H 3 tem o dia inteiro processado. E só o portão da frente da A/B tem linha. Para virar um produto de verdade: ligar nas câmeras ao vivo, colocar linha em todos os acessos e treinar o modelo com imagens do próprio SENAI.
 
-## 17. Quem fez o quê  (0:40)
+## 16. Quem fez o quê  (0:40)
 Cada integrante fala da sua parte em uma frase. [Ajustar nomes e tarefas.] Depois: obrigado, ficamos à disposição para perguntas.
+
+## Demonstração no site (sem slide; só se der tempo)  (4:00)
+Troque para o site. Siga a ordem: 1) Vagas agora: total, melhor opção, mapa; explique o "~" das vagas estimadas. 2) Painel do guarda: Direcionar para, bloco Portão da Área A/B, aba Câmeras com a linha azul na A/B 1, aba Histórico. 3) Configurar câmeras, Relógio do site: começar às 18:00 em 30× e voltar ao painel; os números mudam sozinhos. No fim, Voltar ao tempo real. 4) Detecção dos carros: Estac. H 2 ou C Esc., Iniciar; se estiver lento, modo Vídeo já anotado. Cerca de 4 minutos.
 
 ## Antes de entrar na sala
 - Deixe o site aberto (`iniciar_site.bat`) e passe por todas as páginas uma vez.
