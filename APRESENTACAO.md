@@ -3,7 +3,7 @@
 Slides: artefato **Estacionamento Inteligente — apresentação** (link no Claude; dá para apresentar direto ou baixar em PowerPoint/PDF).
 Imagens dos slides: pasta `slides/` (`fotos/` = imagens tiradas dos vídeos; `site_*.png` = telas do site; gráficos `.png`).
 
-Tempo total: cerca de 12 minutos (16 slides). Cada slide abaixo tem o que falar; o mesmo texto está nas notas do apresentador.
+Tempo total: cerca de 13 minutos (17 slides). Cada slide abaixo tem o que falar; o mesmo texto está nas notas do apresentador.
 
 Itens para preencher antes: nomes do grupo (capa e equipe), erro médio do acerto (slide Resultados, depois da planilha de contagem).
 
@@ -45,16 +45,20 @@ A ideia da linha veio do código do professor e de uma sugestão do grupo. Marca
 Gráfico: `python gerar_grafico_portao.py` → `slides/controle_portao.png`.
 Por que usar as duas contagens? A linha do portão conta cada carro que entra ou sai, mas se um carro entra por outro caminho, o número fica errado e não volta sozinho. As câmeras olham as fileiras e sabem quantos carros estão parados. No gráfico: em laranja o portão, em azul as câmeras. Primeiro, as duas se afastam, porque carros entram pelo fundo da área, onde não há linha. Às 18:16 a diferença passa de três carros por três minutos e as câmeras corrigem o portão. Depois disso as duas andam juntas. O guarda vê isso no painel.
 
-## 13. Uma tela para o aluno, outra para o guarda  (0:30)
+## 13. Por que a Área H não tem linha  (0:40)
+Imagem `slides/h1_acesso.jpg` (caminho de cada carro na H 1, 18h00–18h30).
+Por que não colocamos a linha também na Área H? Olhamos o caminho de cada carro na câmera H 1. A Área H tem um único acesso para fora, e ele aparece lá no fundo da imagem, onde os carros são muito pequenos. Os pontos brancos mostram onde o modelo viu cada carro pela primeira vez: quase sempre já dentro do pátio, depois do acesso, e muitos carros viram direto para as fileiras do fundo. Uma linha ali perderia boa parte das passagens e o número ficaria errado. A passagem da esquerda só liga os pátios da própria Área H, então não precisa de linha. Na A/B funciona porque a câmera está de frente para o portão. Na Área C acontece algo parecido: a entrada fica atrás de bandeiras e postes. A solução é simples: uma câmera apontada para o portão de cada área; aí a mesma linha da A/B vale para as três.
+
+## 14. Uma tela para o aluno, outra para o guarda  (0:30)
 O resultado é um site com cara de produto. À esquerda, a tela do aluno, que poderia ficar num totem na entrada ou no celular. À direita, o painel do guarda: em cima os números gerais, depois "direcionar para", com as fileiras que têm vaga, e a tabela de todas as câmeras. Há também uma aba com as imagens das sete câmeras no mesmo horário e outra com o histórico. Agora vamos mostrar funcionando.
 
-## 14. O que o sistema já processou  (0:40)
+## 15. O que o sistema já processou  (0:40)
 Em números: sete câmeras calibradas, dezessete fileiras e 170 vagas, quase doze horas de vídeo analisadas, mais de treze mil imagens. Guardamos nove situações que conferimos olhando a imagem, e a cada mudança rodamos de novo para garantir que continuam certas. O portão contou as seis passagens. [Preencher: erro médio por fileira e percentual de fileiras exatas, da planilha de contagem do grupo. Dizer quem contou.]
 
-## 15. O que ainda falta para usar de verdade  (0:40)
-Somos honestos sobre os limites. Em fileiras muito distantes ou encobertas o erro é de um ou dois carros. Algumas vagas não aparecem em nenhuma câmera e são estimadas pela taxa das que aparecem. Para virar um produto de verdade: ligar nas câmeras ao vivo, colocar linha em todos os acessos e treinar o modelo com imagens do próprio SENAI. O dia inteiro foi processado na H 3; nas outras câmeras testamos uma hora. O sistema é o mesmo, falta só rodar com as gravações completas.
+## 16. O que ainda falta para usar de verdade  (0:40)
+Somos honestos sobre os limites. Em fileiras muito distantes ou encobertas o erro é de um ou dois carros. Algumas vagas não aparecem em nenhuma câmera e são estimadas pela taxa das que aparecem. Para virar um produto de verdade: ligar nas câmeras ao vivo, colocar uma câmera de frente para os portões da H e da C e treinar o modelo com imagens do próprio SENAI. O dia inteiro foi processado na H 3; nas outras câmeras testamos uma hora. O sistema é o mesmo, falta só rodar com as gravações completas.
 
-## 16. Quem fez o quê  (0:40)
+## 17. Quem fez o quê  (0:40)
 Cada integrante fala da sua parte em uma frase. [Ajustar nomes e tarefas.] Depois: obrigado, ficamos à disposição para perguntas.
 
 ## Demonstração no site (sem slide; só se der tempo)  (4:00)
@@ -68,6 +72,7 @@ Troque para o site. Siga a ordem: 1) Vagas agora: total, melhor opção, mapa; e
 - Depois de ensaiar com 30× ou congelado, volte o relógio para o tempo real.
 
 ## Perguntas que o professor pode fazer
+- **Por que a linha só na A/B?** Na H, o único acesso fica no fundo da imagem da H 1 e o modelo só vê o carro depois que ele entrou (slide 13). Na C, a entrada da C Esc fica atrás de bandeiras e postes e quase não passou carro na hora gravada. Com uma câmera de frente para cada portão, a mesma linha vale nas três áreas.
 - **Vocês usaram o mesmo YOLO?** Sim, YOLO26 pré-treinado no COCO, como o do professor; versão S em vez da L para rodar no notebook sem GPU. Não retreinamos: a adaptação está nas regras (fileiras, ponto de contato, filtro de parados, noite, suavização, zoom, linha).
 - **Por que não vaga a vaga?** O piso de paver quase não tem vaga pintada e os carros se encobrem; por fileira com capacidade é mais estável.
 - **Como sabem que está certo?** 9 situações conferidas na imagem que rodam a cada mudança (`python verificar.py`), as 6 passagens do portão conferidas no vídeo e a contagem manual do grupo (acerto).

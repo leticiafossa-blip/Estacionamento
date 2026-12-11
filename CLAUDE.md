@@ -34,7 +34,12 @@ implementação 20%, apresentação 10%, trabalho em equipe 20%. Roteiro do rela
   `dados_backup\ab1_antes_linha`). Conferido no vídeo: 6 passagens reais 18:00–19:00 (saídas 18:05, 18:11,
   18:30; entradas 18:23, 18:31, 18:36), todas contadas; às 18:23 o rastreador trocou o ID e gerou saída+entrada,
   resolvido por `sistema._limpar_passagens` (sentidos opostos em ≤ 3 s = mesmo carro, vale o último).
-  As outras câmeras não mostram um portão claro; a A/B provavelmente tem um 2º acesso no fundo (lado da A/B 2),
+  Acessos confirmados pela Leticia (11/12): Área H tem um único acesso, no fundo da imagem da H 1 (a passagem à
+  esquerda da H 1 só liga os pátios da H; à direita é parede); Área C tem entrada e saída separadas na C Esc.
+  **Decidido não pôr linha na H nem na C**: o mapa de trajetos (18h00–18h30, `fotos_cameras/trajetos_*.jpg`) mostrou
+  que na H 1 o modelo só vê o carro depois do acesso e na C Esc a entrada fica atrás de bandeiras/postes e quase não
+  passou carro. Explicado no slide 13 ("Por que a Área H não tem linha"); próximo passo = câmera de frente para os portões.
+  Antes disso, a nota antiga dizia: as outras câmeras não mostram um portão claro; a A/B provavelmente tem um 2º acesso no fundo (lado da A/B 2),
   sem linha.
 - Linha + fileiras juntas (`sistema.controle_por_linha`, `portao_ate`): contador começa no número das fileiras,
   soma entradas/subtrai saídas e é corrigido pelas fileiras se divergir > 3 carros por 3 min seguidos (1 correção
