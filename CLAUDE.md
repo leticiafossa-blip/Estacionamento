@@ -93,6 +93,12 @@ implementação 20%, apresentação 10%, trabalho em equipe 20%. Roteiro do rela
   e compara com a contagem do sistema no mesmo segundo do vídeo. A planilha ainda não foi preenchida.
 - Decidido NÃO fazer: QR Code (o site roda no notebook, os celulares da sala provavelmente não alcançam) e
   previsão de lotação (só 1 h de dados com todas as câmeras; pouco confiável).
+- Slides (11/12/2026): artefato do Claude "Estacionamento Inteligente — apresentação"
+  (https://claude.ai/artifact/PEpti8jND7EG6YkYnFbLmT), 16 slides com notas de fala; o mesmo roteiro está em
+  `APRESENTACAO.md`. Imagens em `slides/` (`python gerar_imagens_slides.py` refaz as fotos dos vídeos; as telas
+  `site_*.png` foram capturadas do site no tema claro). Pendentes nos slides: nomes do grupo e erro médio do acerto.
+  Comparação com o professor: intelpark1 = YOLO26-L numa ROI única; intelpark2 = linha IN/OUT; nós = YOLO26-S
+  (mesmo modelo pré-treinado, sem retreino) + fileiras, parado 10 s, noite, suavização, zoom e linha corrigida.
 - Observação: nas fotos de dia da H 3, o horário calculado pode diferir alguns minutos do relógio gravado na
   imagem (trechos sem gravação); a comparação usa o segundo do vídeo, então o acerto não é afetado.
 
