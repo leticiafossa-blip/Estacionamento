@@ -51,7 +51,7 @@ O resultado é um site com cara de produto. À esquerda, a tela do aluno, que po
 Em números: sete câmeras calibradas, dezessete fileiras e 170 vagas, quase doze horas de vídeo analisadas, mais de treze mil imagens. Guardamos nove situações que conferimos olhando a imagem, e a cada mudança rodamos de novo para garantir que continuam certas. O portão contou as seis passagens. [Preencher: erro médio por fileira e percentual de fileiras exatas, da planilha de contagem do grupo. Dizer quem contou.]
 
 ## 15. O que ainda falta para usar de verdade  (0:40)
-Somos honestos sobre os limites. Em fileiras muito distantes ou encobertas o erro é de um ou dois carros. Algumas vagas não aparecem em nenhuma câmera e são estimadas pela taxa das que aparecem. Só a H 3 tem o dia inteiro processado. E só o portão da frente da A/B tem linha. Para virar um produto de verdade: ligar nas câmeras ao vivo, colocar linha em todos os acessos e treinar o modelo com imagens do próprio SENAI.
+Somos honestos sobre os limites. Em fileiras muito distantes ou encobertas o erro é de um ou dois carros. Algumas vagas não aparecem em nenhuma câmera e são estimadas pela taxa das que aparecem. Para virar um produto de verdade: ligar nas câmeras ao vivo, colocar linha em todos os acessos e treinar o modelo com imagens do próprio SENAI. O dia inteiro foi processado na H 3; nas outras câmeras testamos uma hora. O sistema é o mesmo, falta só rodar com as gravações completas.
 
 ## 16. Quem fez o quê  (0:40)
 Cada integrante fala da sua parte em uma frase. [Ajustar nomes e tarefas.] Depois: obrigado, ficamos à disposição para perguntas.
