@@ -3,7 +3,7 @@
 Slides: artefato **Estacionamento Inteligente — apresentação** (link no Claude; dá para apresentar direto ou baixar em PowerPoint/PDF).
 Imagens dos slides: pasta `slides/` (`fotos/` = imagens tiradas dos vídeos; `site_*.png` = telas do site; gráficos `.png`).
 
-Tempo total: cerca de 15 minutos (sem a demonstração, ~11). Cada slide abaixo tem o que falar; o mesmo texto está nas notas do apresentador.
+Tempo total: cerca de 16 minutos (sem a demonstração, ~12). Cada slide abaixo tem o que falar; o mesmo texto está nas notas do apresentador.
 
 Itens para preencher antes: nomes do grupo (capa e equipe), erro médio do acerto (slide Resultados, depois da planilha de contagem).
 
@@ -34,25 +34,29 @@ Um exemplo de adaptação que fez muita diferença. Na câmera C Escada, a filei
 ## 9. O mesmo sistema funciona nas 24 horas  (0:40)
 O professor pediu dia e noite. Processamos as 24 horas da câmera H 3. À esquerda, a mesma câmera às 10 da manhã e às 8 da noite, com a mesma configuração. O gráfico mostra o dia inteiro: de madrugada quase vazio, enche às 8, cai no almoço e o pico é às 20 horas, com 75%. A curva bate com a rotina do SENAI, o que mostra que a detecção se comporta de forma coerente nas duas condições de luz.
 
-## 10. Quem entra e quem sai da Área A/B  (0:40)
+## 10. 24 horas da H 3 em 25 segundos  (0:40)
+Vídeo `slides/timelapse_h3.mp4` (toca sozinho no slide; refazer com `python gerar_timelapse.py`).
+Este vídeo mostra a validação das vagas funcionando o dia inteiro, de madrugada até as 22 horas, na câmera H 3. Cada segundo é cerca de uma hora. Reparem: cada carro parado ganha uma caixa vermelha do YOLO, a fileira muda de cor conforme enche, o número de vagas livres à direita acompanha, e embaixo a curva do dia vai sendo desenhada. De manhã enche, no almoço esvazia, à noite enche de novo, e o sistema acompanha mesmo com a troca de luz do dia para a noite.
+
+## 11. Quem entra e quem sai da Área A/B  (0:40)
 A ideia da linha veio do código do professor e de uma sugestão do grupo. Marcamos uma linha na entrada da área A/B, ao lado da placa de lotado. Quando a base do carro cruza a linha, o lado de dentro diz se foi entrada ou saída. Entre 18 e 19 horas o vídeo mostra seis passagens, e o sistema contou as seis. Achamos um caso em que o rastreador trocou o número do carro bem em cima da linha e contou uma saída e uma entrada; corrigimos com uma regra simples.
 
-## 11. Duas contagens que se conferem  (0:40)
+## 12. Duas contagens que se conferem  (0:40)
 Por que usar as duas? A linha sozinha acumula erro: se um carro passa sem ser visto, o saldo fica errado para sempre. As câmeras sozinhas oscilam quando um carro esconde outro. Juntas, uma confere a outra. Em azul, a contagem das câmeras; em laranja, a do portão. Às 18:16 as duas se afastaram por mais de três carros durante três minutos e a contagem do portão foi corrigida. Olhando o vídeo, a explicação é que carros também entram pelo fundo da área, onde não há linha. Isso aparece no painel do guarda.
 
-## 12. Uma tela para o aluno, outra para o guarda  (0:30)
+## 13. Uma tela para o aluno, outra para o guarda  (0:30)
 O resultado é um site com cara de produto. À esquerda, a tela do aluno, que poderia ficar num totem na entrada ou no celular. À direita, o painel do guarda: em cima os números gerais, depois "direcionar para", com as fileiras que têm vaga, e a tabela de todas as câmeras. Há também uma aba com as imagens das sete câmeras no mesmo horário e outra com o histórico. Agora vamos mostrar funcionando.
 
-## 13. Agora, ao vivo  (4:00)
+## 14. Agora, ao vivo  (4:00)
 Troque para o site. Siga a ordem: 1) Vagas agora: total, melhor opção, mapa; explique o "~" das vagas estimadas. 2) Painel do guarda: Direcionar para, bloco Portão da Área A/B, aba Câmeras com a linha azul na A/B 1, aba Histórico. 3) Configurar câmeras, Relógio do site: começar às 18:00 em 30× e voltar ao painel; os números mudam sozinhos. No fim, Voltar ao tempo real. 4) Detecção dos carros: Estac. H 2 ou C Esc., Iniciar; se estiver lento, modo Vídeo já anotado. Cerca de 4 minutos.
 
-## 14. O que o sistema já processou  (0:40)
+## 15. O que o sistema já processou  (0:40)
 Em números: sete câmeras calibradas, dezessete fileiras e 170 vagas, quase doze horas de vídeo analisadas, mais de treze mil imagens. Guardamos nove situações que conferimos olhando a imagem, e a cada mudança rodamos de novo para garantir que continuam certas. O portão contou as seis passagens. [Preencher: erro médio por fileira e percentual de fileiras exatas, da planilha de contagem do grupo. Dizer quem contou.]
 
-## 15. O que ainda falta para usar de verdade  (0:40)
+## 16. O que ainda falta para usar de verdade  (0:40)
 Somos honestos sobre os limites. Em fileiras muito distantes ou encobertas o erro é de um ou dois carros. Algumas vagas não aparecem em nenhuma câmera e são estimadas pela taxa das que aparecem. Só a H 3 tem o dia inteiro processado. E só o portão da frente da A/B tem linha. Para virar um produto de verdade: ligar nas câmeras ao vivo, colocar linha em todos os acessos e treinar o modelo com imagens do próprio SENAI.
 
-## 16. Quem fez o quê  (0:40)
+## 17. Quem fez o quê  (0:40)
 Cada integrante fala da sua parte em uma frase. [Ajustar nomes e tarefas.] Depois: obrigado, ficamos à disposição para perguntas.
 
 ## Antes de entrar na sala
