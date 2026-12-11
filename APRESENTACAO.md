@@ -7,7 +7,7 @@ Imagens dos slides: pasta `slides/` (`fotos/` = imagens tiradas dos vídeos; `si
 
 Tempo total: cerca de 13 minutos (17 slides). Cada slide abaixo tem o que falar; o mesmo texto está nas notas do apresentador.
 
-Itens para preencher antes: nomes do grupo (capa e equipe), erro médio do acerto (slide Resultados, depois da planilha de contagem).
+Grupo: Leticia Barcellos (slides 1–8) e Mateus Vargas (slides 9–17). Item para preencher antes: erro médio do acerto (slide Resultados, depois da planilha de contagem).
 
 ## 1. Estacionamento Inteligente  (0:20)
 Boa noite. Nosso projeto é o Estacionamento Inteligente. A ideia é simples: o SENAI já tem câmeras nos estacionamentos. Em vez de instalar sensores, usamos um modelo de inteligência artificial que olha essas câmeras e diz quantas vagas estão livres, para o aluno e para o guarda.
@@ -61,7 +61,7 @@ Em números: sete câmeras calibradas, dezessete fileiras e 170 vagas, quase doz
 Somos honestos sobre os limites. Em fileiras muito distantes ou encobertas o erro é de um ou dois carros. Algumas vagas não aparecem em nenhuma câmera e são estimadas pela taxa das que aparecem. Para virar um produto de verdade: ligar nas câmeras ao vivo, colocar uma câmera de frente para os portões da H e da C e treinar o modelo com imagens do próprio SENAI. O dia inteiro foi processado na H 3; nas outras câmeras testamos uma hora. O sistema é o mesmo, falta só rodar com as gravações completas.
 
 ## 17. Quem fez o quê  (0:40)
-Cada integrante fala da sua parte em uma frase. [Ajustar nomes e tarefas.] Depois: obrigado, ficamos à disposição para perguntas.
+Mateus: fomos nós dois; a Leticia apresentou o problema, como o sistema funciona e o que mudamos no modelo; eu apresentei dia e noite, a linha do portão, o produto e os resultados. Os dois: obrigado, ficamos à disposição para perguntas.
 
 ## Demonstração no site (sem slide; só se der tempo)  (4:00)
 Troque para o site. Siga a ordem: 1) Vagas agora: total, melhor opção, mapa; explique o "~" das vagas estimadas. 2) Painel do guarda: Direcionar para, bloco Portão da Área A/B, aba Câmeras com a linha azul na A/B 1, aba Histórico. 3) Configurar câmeras, Relógio do site: começar às 18:00 em 30× e voltar ao painel; os números mudam sozinhos. No fim, Voltar ao tempo real. 4) Detecção dos carros: Estac. H 2 ou C Esc., Iniciar; se estiver lento, modo Vídeo já anotado. Cerca de 4 minutos.

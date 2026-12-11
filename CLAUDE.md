@@ -101,7 +101,7 @@ implementação 20%, apresentação 10%, trabalho em equipe 20%. Roteiro do rela
 - Slides (11/12/2026): artefato do Claude "Estacionamento Inteligente — apresentação"
   (https://claude.ai/artifact/PEpti8jND7EG6YkYnFbLmT), 16 slides com notas de fala; o mesmo roteiro está em
   `APRESENTACAO.md`. Imagens em `slides/` (`python gerar_imagens_slides.py` refaz as fotos dos vídeos; as telas
-  `site_*.png`, `mapa.png` e `guarda_cameras.png` (slide 3) foram capturadas do site no tema claro). Pendentes nos slides: nomes do grupo e erro médio do acerto.
+  `site_*.png`, `mapa.png` e `guarda_cameras.png` (slide 3) foram capturadas do site no tema claro). Grupo: Leticia Barcellos e Mateus Vargas, os dois apresentam (Leticia slides 1–8, Mateus 9–17; slide 17 "Quem apresentou"). Pendente nos slides: erro médio do acerto. Cópias em PDF/PowerPoint (com o vídeo)/Word do roteiro ficam na pasta de cima (`..\`), geradas a partir dos slides do Claude.
   Slide "Agora, ao vivo" removido a pedido da Leticia (11/12); slide 13 "Por que a Área H não tem linha" criado; 17 slides. Slide 10 = vídeo time-lapse de 24 h da H 3 (`slides/timelapse_h3.mp4`, 40 s a 15 quadros/s, `python gerar_timelapse.py`).
   Roteiro de fala para o grupo (4 blocos, checklist, perguntas): doc do Claude https://claude.ai/artifact/9XsrYTN2sab1reUpf1qrf9 (11/12).
   Slide 12 (portão × câmeras) usa `slides/controle_portao.png`, feito por `python gerar_grafico_portao.py`.
