@@ -37,7 +37,7 @@ implementação 20%, apresentação 10%, trabalho em equipe 20%. Roteiro do rela
   Acessos confirmados pela Leticia (11/12): Área H tem um único acesso, no fundo da imagem da H 1 (a passagem à
   esquerda da H 1 só liga os pátios da H; à direita é parede); Área C tem entrada e saída separadas na C Esc.
   **Decidido não pôr linha na H nem na C**: o mapa de trajetos (18h00–18h30, `fotos_cameras/trajetos_*.jpg`) mostrou
-  que na H 1 o modelo só vê o carro depois do acesso e na C Esc a entrada fica atrás de bandeiras/postes e quase não
+  que na H 1 o acesso fica na borda da imagem (o carro entra pelo canto e vira para as fileiras; ao vivo seria igual) e na C Esc a entrada fica atrás de bandeiras/postes e quase não
   passou carro. Explicado no slide 13 ("Por que a Área H não tem linha"); próximo passo = câmera de frente para os portões.
   Antes disso, a nota antiga dizia: as outras câmeras não mostram um portão claro; a A/B provavelmente tem um 2º acesso no fundo (lado da A/B 2),
   sem linha.
