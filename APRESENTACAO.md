@@ -41,8 +41,9 @@ Este vídeo mostra a validação das vagas funcionando o dia inteiro, de madruga
 ## 11. Quem entra e quem sai da Área A/B  (0:40)
 A ideia da linha veio do código do professor e de uma sugestão do grupo. Marcamos uma linha na entrada da área A/B, ao lado da placa de lotado. Quando a base do carro cruza a linha, o lado de dentro diz se foi entrada ou saída. Entre 18 e 19 horas o vídeo mostra seis passagens, e o sistema contou as seis. Achamos um caso em que o rastreador trocou o número do carro bem em cima da linha e contou uma saída e uma entrada; corrigimos com uma regra simples.
 
-## 12. Duas contagens que se conferem  (0:40)
-Por que usar as duas? A linha sozinha acumula erro: se um carro passa sem ser visto, o saldo fica errado para sempre. As câmeras sozinhas oscilam quando um carro esconde outro. Juntas, uma confere a outra. Em azul, a contagem das câmeras; em laranja, a do portão. Às 18:16 as duas se afastaram por mais de três carros durante três minutos e a contagem do portão foi corrigida. Olhando o vídeo, a explicação é que carros também entram pelo fundo da área, onde não há linha. Isso aparece no painel do guarda.
+## 12. A linha conta quem passa, as câmeras conferem  (0:40)
+Gráfico: `python gerar_grafico_portao.py` → `slides/controle_portao.png`.
+Por que usar as duas contagens? A linha do portão conta cada carro que entra ou sai, mas se um carro entra por outro caminho, o número fica errado e não volta sozinho. As câmeras olham as fileiras e sabem quantos carros estão parados. No gráfico: em laranja o portão, em azul as câmeras. Primeiro, as duas se afastam, porque carros entram pelo fundo da área, onde não há linha. Às 18:16 a diferença passa de três carros por três minutos e as câmeras corrigem o portão. Depois disso as duas andam juntas. O guarda vê isso no painel.
 
 ## 13. Uma tela para o aluno, outra para o guarda  (0:30)
 O resultado é um site com cara de produto. À esquerda, a tela do aluno, que poderia ficar num totem na entrada ou no celular. À direita, o painel do guarda: em cima os números gerais, depois "direcionar para", com as fileiras que têm vaga, e a tabela de todas as câmeras. Há também uma aba com as imagens das sete câmeras no mesmo horário e outra com o histórico. Agora vamos mostrar funcionando.
