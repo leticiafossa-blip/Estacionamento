@@ -29,7 +29,7 @@ import sistema
 
 CAMERA = 'h3'
 SAIDA = os.path.join('slides', 'timelapse_h3.mp4')
-FPS = 24
+FPS = 15
 L, A = 1920, 1080
 
 # Cores (RGB) iguais às do site/slides
@@ -113,7 +113,7 @@ def montar(horario, camera, est_):
 
     # Cabeçalho
     d.text((48, 28), 'Validação das vagas · Estac. H 3 · 24 horas', font=F['titulo'], fill=TEXTO)
-    d.text((48, 82), '27/08/2026 · cada segundo do vídeo = cerca de 1 hora do estacionamento', font=F['texto'], fill=SUAVE)
+    d.text((48, 82), '27/08/2026 · cada segundo do vídeo = cerca de 35 minutos do estacionamento', font=F['texto'], fill=SUAVE)
 
     # Câmera
     cam = Image.fromarray(camera).resize((1248, 702))

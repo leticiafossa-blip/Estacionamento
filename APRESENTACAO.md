@@ -14,7 +14,7 @@ Boa noite. Nosso projeto é o Estacionamento Inteligente. A ideia é simples: o 
 Às 19h o estacionamento lota. Quem chega roda procurando vaga e o guarda não enxerga o todo. Contamos no local: são 170 vagas em três áreas, e já existem sete câmeras gravando. Um detalhe importante: o piso é de paver e quase não tem vaga pintada, então não dá para olhar vaga por vaga. Isso guiou a nossa solução.
 
 ## 3. As câmeras viram sensores de vaga  (0:40)
-A solução: usar as câmeras como sensores. Um modelo de IA conta os carros parados em cada fileira e o site mostra o resultado. Esta é a tela do aluno: o total de vagas livres, a melhor opção e o mapa do campus, pintado pela ocupação de cada área. Verde tem vaga, laranja tem poucas, vermelho está quase lotado.
+A solução: usar as câmeras como sensores. Um modelo de IA conta os carros parados em cada fileira e o site mostra o resultado. No meio, o mapa do campus: cada área pintada pela ocupação, com o número de vagas livres; verde tem vaga, laranja tem poucas, vermelho está quase lotado. À direita, o que o guarda vê: as sete câmeras no mesmo horário, cada uma com as fileiras pintadas e as vagas livres.
 
 ## 4. Da imagem da câmera à vaga livre  (1:00)
 São três passos. Primeiro a câmera: basta uma imagem a cada três segundos, porque carro estacionado não se mexe. Segundo, o YOLO26 encontra cada veículo; cada caixa amarela é um carro, com a confiança do modelo. Terceiro, desenhamos as fileiras de vagas e contamos quantos carros parados há em cada uma; vagas livres é a capacidade menos esses carros. Embaixo, três detalhes: o rastreador ByteTrack segue cada carro, só conta quem está parado há 10 segundos, e a contagem é suavizada em 2 minutos para não aparecer vaga que não existe.
@@ -34,9 +34,9 @@ Um exemplo de adaptação que fez muita diferença. Na câmera C Escada, a filei
 ## 9. O mesmo sistema funciona nas 24 horas  (0:40)
 O professor pediu dia e noite. Processamos as 24 horas da câmera H 3. À esquerda, a mesma câmera às 10 da manhã e às 8 da noite, com a mesma configuração. O gráfico mostra o dia inteiro: de madrugada quase vazio, enche às 8, cai no almoço e o pico é às 20 horas, com 75%. A curva bate com a rotina do SENAI, o que mostra que a detecção se comporta de forma coerente nas duas condições de luz.
 
-## 10. 24 horas da H 3 em 25 segundos  (0:40)
+## 10. 24 horas da H 3 em 40 segundos  (0:40)
 Vídeo `slides/timelapse_h3.mp4` (toca sozinho no slide; refazer com `python gerar_timelapse.py`).
-Este vídeo mostra a validação das vagas funcionando o dia inteiro, de madrugada até as 22 horas, na câmera H 3. Cada segundo é cerca de uma hora. Reparem: cada carro parado ganha uma caixa vermelha do YOLO, a fileira muda de cor conforme enche, o número de vagas livres à direita acompanha, e embaixo a curva do dia vai sendo desenhada. De manhã enche, no almoço esvazia, à noite enche de novo, e o sistema acompanha mesmo com a troca de luz do dia para a noite.
+Este vídeo mostra a validação das vagas funcionando o dia inteiro, de madrugada até as 22 horas, na câmera H 3. Cada segundo é cerca de meia hora. Reparem: cada carro parado ganha uma caixa vermelha do YOLO, a fileira muda de cor conforme enche, o número de vagas livres à direita acompanha, e embaixo a curva do dia vai sendo desenhada. De manhã enche, no almoço esvazia, à noite enche de novo, e o sistema acompanha mesmo com a troca de luz do dia para a noite.
 
 ## 11. Quem entra e quem sai da Área A/B  (0:40)
 A ideia da linha veio do código do professor e de uma sugestão do grupo. Marcamos uma linha na entrada da área A/B, ao lado da placa de lotado. Quando a base do carro cruza a linha, o lado de dentro diz se foi entrada ou saída. Entre 18 e 19 horas o vídeo mostra seis passagens, e o sistema contou as seis. Achamos um caso em que o rastreador trocou o número do carro bem em cima da linha e contou uma saída e uma entrada; corrigimos com uma regra simples.
