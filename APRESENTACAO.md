@@ -50,10 +50,10 @@ Antes: deixe o site aberto (`iniciar_site.bat`) e já tenha passado por todas as
 2. **Painel do guarda**: "Direcionar para"; o bloco **Portão da Área A/B** (entradas, saídas e o contador do
    portão comparado com as câmeras); as 7 câmeras no mesmo horário, com a linha do portão desenhada na A/B 1
    (aba Câmeras); o dia inteiro da área H e o gráfico "Controle em números: portão × câmeras" (aba Histórico).
-3. **O estacionamento mudando**: em **Câmeras e vídeos → ⏱️ Relógio do site**, começar às 18:00 em **30×**
+3. **O estacionamento mudando**: em **Configurar câmeras → ⏱️ Relógio do site**, começar às 18:00 em **30×**
    e voltar ao painel. A planta e os números mudam sozinhos (1 hora em 2 minutos). "Congelado" para a tela
    num horário, para explicar com calma. Depois, **Voltar ao tempo real**.
-4. **Detecção ao vivo**: Estac. H 2 ou C Esc. → Iniciar. Se estiver lento, modo "Vídeo já anotado".
+4. **Detecção dos carros**: Estac. H 2 ou C Esc. → Iniciar. Se estiver lento, modo "Vídeo já anotado".
 
 ## Slide 5 — Resultados (critério 4)
 - Gráfico `dia_noite_h3.png`: o mesmo sistema funciona de dia e de noite (pico de 75% às 20h, madrugada ~5%).

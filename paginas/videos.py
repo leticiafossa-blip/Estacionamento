@@ -1,4 +1,4 @@
-"""Administração: enviar os vídeos, calibrar setores/linhas e processar."""
+"""Configurar câmeras: enviar os vídeos, calibrar setores/linhas, processar e ajustar o relógio do site."""
 
 import io
 import os
@@ -18,7 +18,9 @@ import estacionamento as est
 import sistema
 import ui
 
-ui.cabecalho('Câmeras e vídeos', 'Calibração dos setores, processamento e relógio do site')
+ui.cabecalho('Configurar câmeras',
+             'Marque as fileiras de vagas e a linha do portão de cada câmera, processe os vídeos '
+             'e controle o relógio do site')
 cameras = sistema.listar_cameras()
 
 st.dataframe(pd.DataFrame([dict(

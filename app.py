@@ -14,15 +14,15 @@ ui.aplicar_estilo()
 
 aluno = st.Page('paginas/aluno.py', title='Vagas agora', icon=':material/directions_car:', default=True)
 guarda = st.Page('paginas/guarda.py', title='Painel do guarda', icon=':material/dashboard:')
-demo = st.Page('paginas/demonstracao.py', title='Detecção ao vivo', icon=':material/videocam:')
-videos = st.Page('paginas/videos.py', title='Câmeras e vídeos', icon=':material/settings:')
+demo = st.Page('paginas/demonstracao.py', title='Detecção dos carros', icon=':material/videocam:')
+videos = st.Page('paginas/videos.py', title='Configurar câmeras', icon=':material/settings:')
 # 'Testar imagem' (paginas/imagem.py) saiu do menu a pedido da Leticia (11/12/2026): o enunciado não pede.
 
 pagina = st.navigation({
     'Público': [aluno],
     'Operação': [guarda],
-    'Demonstração': [demo],
-    'Administração': [videos],
+    'Inteligência artificial': [demo],
+    'Configuração': [videos],
 })
 
 if pagina in (aluno, guarda):

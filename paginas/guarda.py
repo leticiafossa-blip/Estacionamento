@@ -10,7 +10,7 @@ import ui
 hora = sistema.horario_atual()
 ui.cabecalho('Painel do guarda', 'Situação de todas as áreas e câmeras, para orientar os motoristas', hora)
 if hora is None:
-    ui.vazio('Nenhum vídeo processado ainda', 'Use Câmeras e vídeos, no menu lateral.')
+    ui.vazio('Nenhum vídeo processado ainda', 'Use Configurar câmeras, no menu lateral.')
     st.stop()
 
 cameras = sistema.listar_cameras()

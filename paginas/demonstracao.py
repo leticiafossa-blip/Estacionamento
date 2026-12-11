@@ -27,7 +27,8 @@ def carregar_modelo(nome):
     return YOLO(local if os.path.exists(local) else nome)
 
 
-ui.cabecalho('Detecção ao vivo', 'O modelo detectando os carros sobre o vídeo gravado das câmeras')
+ui.cabecalho('Detecção dos carros',
+             'Veja o modelo de IA encontrar cada carro no vídeo da câmera e contar quantos há em cada fileira')
 cameras = {i: c for i, c in sistema.listar_cameras().items()
            if c['setores'] and os.path.exists(os.path.join(PASTA_DEMO, f'{i}.mp4'))}
 if not cameras:

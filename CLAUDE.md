@@ -67,15 +67,16 @@ implementação 20%, apresentação 10%, trabalho em equipe 20%. Roteiro do rela
 
 **Site (Streamlit 1.64: app.py, sistema.py, ui.py, mapa.py, paginas/)**
 - Público: **Vagas agora** (aluno). Operação: **Painel do guarda** (abas Visão geral, Câmeras, Histórico).
-  Demonstração: **Detecção ao vivo** (trechos de 90 s em `demo\`, e vídeo já anotado como plano B).
+  Inteligência artificial: **Detecção dos carros** (trechos de 90 s em `demo\`, e vídeo já anotado como plano B).
   **A apresentação é feita nos slides, não no site** (decisão da Leticia em 10/12): nada de páginas de
   roteiro, "como funciona" ou avaliação no menu. O site é só o produto.
-  Administração: **Câmeras e vídeos** (calibração por clique, processar, relógio do site, importar `dados.zip`).
+  Configuração: **Configurar câmeras** (calibração por clique, processar, relógio do site, importar `dados.zip`).
   As páginas Avaliação (`paginas/avaliacao.py`) e Testar imagem (`paginas/imagem.py`, em 11/12: "o professor não
   solicitou") foram tiradas do menu a pedido da Leticia; os arquivos continuam no projeto.
+  Em 11/12 os nomes do menu ficaram mais diretos (antes: Demonstração/Detecção ao vivo, Administração/Câmeras e vídeos).
 - Sem controle de horário nas telas públicas: o site mostra "ao vivo" (hora real se cair em 18–19 h, senão
   reproduz a gravação em tempo real em loop) e se atualiza a cada 10 s. Controle da demonstração em
-  Câmeras e vídeos → ⏱️ Relógio do site (início, velocidade 1–60× ou congelado, voltar ao tempo real).
+  Configurar câmeras → ⏱️ Relógio do site (início, velocidade 1–60× ou congelado, voltar ao tempo real).
 - Planta do campus redesenhada em SVG (`mapa.py`), modos claro e escuro, visual "profissional" aprovado.
 - O painel tira a imagem direto do vídeo no segundo do relógio do site; sem gravação naquele horário, mostra a
   última imagem com aviso.
