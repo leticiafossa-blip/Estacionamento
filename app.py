@@ -16,13 +16,13 @@ aluno = st.Page('paginas/aluno.py', title='Vagas agora', icon=':material/directi
 guarda = st.Page('paginas/guarda.py', title='Painel do guarda', icon=':material/dashboard:')
 demo = st.Page('paginas/demonstracao.py', title='Detecção ao vivo', icon=':material/videocam:')
 videos = st.Page('paginas/videos.py', title='Câmeras e vídeos', icon=':material/settings:')
-imagem = st.Page('paginas/imagem.py', title='Testar imagem', icon=':material/image_search:')
+# 'Testar imagem' (paginas/imagem.py) saiu do menu a pedido da Leticia (11/12/2026): o enunciado não pede.
 
 pagina = st.navigation({
     'Público': [aluno],
     'Operação': [guarda],
     'Demonstração': [demo],
-    'Administração': [videos, imagem],
+    'Administração': [videos],
 })
 
 if pagina in (aluno, guarda):

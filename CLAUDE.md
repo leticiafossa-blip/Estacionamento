@@ -70,8 +70,9 @@ implementação 20%, apresentação 10%, trabalho em equipe 20%. Roteiro do rela
   Demonstração: **Detecção ao vivo** (trechos de 90 s em `demo\`, e vídeo já anotado como plano B).
   **A apresentação é feita nos slides, não no site** (decisão da Leticia em 10/12): nada de páginas de
   roteiro, "como funciona" ou avaliação no menu. O site é só o produto.
-  Administração: **Câmeras e vídeos** (calibração por clique, processar, relógio do site, importar `dados.zip`)
-  e **Testar imagem**. A página Avaliação (`paginas/avaliacao.py`) foi tirada do menu a pedido da Leticia.
+  Administração: **Câmeras e vídeos** (calibração por clique, processar, relógio do site, importar `dados.zip`).
+  As páginas Avaliação (`paginas/avaliacao.py`) e Testar imagem (`paginas/imagem.py`, em 11/12: "o professor não
+  solicitou") foram tiradas do menu a pedido da Leticia; os arquivos continuam no projeto.
 - Sem controle de horário nas telas públicas: o site mostra "ao vivo" (hora real se cair em 18–19 h, senão
   reproduz a gravação em tempo real em loop) e se atualiza a cada 10 s. Controle da demonstração em
   Câmeras e vídeos → ⏱️ Relógio do site (início, velocidade 1–60× ou congelado, voltar ao tempo real).

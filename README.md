@@ -21,7 +21,6 @@ python -m streamlit run app.py
 | **Painel do guarda** | Guardas | Vagas livres, entradas/saídas, saldo, para onde direcionar o carro, imagens de todas as câmeras e gráficos do dia |
 | **Vídeos e câmeras** | Equipe | Enviar o vídeo de cada câmera, informar o horário de início, calibrar setores e linhas **clicando na imagem**, processar e importar resultados |
 | **Detecção ao vivo** | Apresentação | O vídeo rodando e o modelo detectando os carros ao vivo, com setores, caixas e vagas livres; ou o vídeo já anotado (plano B) |
-| **Testar imagem** | Equipe | Envia uma foto e vê a ocupação na hora |
 
 As telas de **aluno** e **guarda** funcionam como um painel ao vivo: não têm controle de horário e se
 atualizam sozinhas a cada 10 s. Como o sistema usa **gravações**, o "agora" é o horário real quando ele
