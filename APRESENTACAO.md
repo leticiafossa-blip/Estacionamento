@@ -1,5 +1,7 @@
 # Roteiro da apresentação
 
+Versão para o grupo ler, comentar e dividir as falas: [Roteiro da apresentação (Claude Docs)](https://claude.ai/artifact/9XsrYTN2sab1reUpf1qrf9).
+
 Slides: artefato **Estacionamento Inteligente — apresentação** (link no Claude; dá para apresentar direto ou baixar em PowerPoint/PDF).
 Imagens dos slides: pasta `slides/` (`fotos/` = imagens tiradas dos vídeos; `site_*.png` = telas do site; gráficos `.png`).
 
@@ -76,4 +78,5 @@ Troque para o site. Siga a ordem: 1) Vagas agora: total, melhor opção, mapa; e
 - **Vocês usaram o mesmo YOLO?** Sim, YOLO26 pré-treinado no COCO, como o do professor; versão S em vez da L para rodar no notebook sem GPU. Não retreinamos: a adaptação está nas regras (fileiras, ponto de contato, filtro de parados, noite, suavização, zoom, linha).
 - **Por que não vaga a vaga?** O piso de paver quase não tem vaga pintada e os carros se encobrem; por fileira com capacidade é mais estável.
 - **Como sabem que está certo?** 9 situações conferidas na imagem que rodam a cada mudança (`python verificar.py`), as 6 passagens do portão conferidas no vídeo e a contagem manual do grupo (acerto).
+- **Por que o dia inteiro só na H 3?** Por tempo: processar 24 h leva horas por câmera, e nas outras o horário da gravação precisa ser marcado à mão. O sistema é o mesmo.
 - **Funciona ao vivo?** O sistema lê vídeo; trocar a gravação pelo endereço da câmera (RTSP) é o próximo passo. Uma imagem a cada 3 s por câmera cabe num computador comum.
