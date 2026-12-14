@@ -10,22 +10,22 @@ Tempo total: cerca de 13 minutos (17 slides). Cada slide abaixo tem o que falar;
 Grupo: Leticia Barcellos (slides 1–8) e Mateus Vargas (slides 9–17). Item para preencher antes: erro médio do acerto (slide Resultados, depois da planilha de contagem).
 
 ## 1. Estacionamento Inteligente  (0:20)
-Boa noite, pessoal. Eu sou a Leticia, e esse é o Mateus. Como todo mundo aqui trabalhou com o mesmo estacionamento e as mesmas câmeras, a gente vai direto ao que fez de diferente.
+Boa noite, pessoal. Eu sou a Leticia, e esse é o Mateus. Como todos nós trabalhamos com o mesmo estacionamento, a gente vai mostrar o caminho que o nosso grupo seguiu e o que descobriu no meio dele.
 
 ## 2. À noite, ninguém sabe onde há vaga  (0:40)
-Só dois pontos do problema que mudaram o nosso caminho. Primeiro, a gente foi lá e contou as vagas: são 170, sendo 90 na H, 32 na A/B e 48 na C. Segundo, o chão é de paver e quase não tem vaga pintada. Por isso a gente desistiu de contar vaga por vaga e passou a contar por fileira.
+Vocês já conhecem bem o problema, então vou só lembrar dois detalhes que acabaram guiando o nosso trabalho. A gente foi até o estacionamento e contou as vagas: são 170, sendo 90 na H, 32 na A/B e 48 na C. E, como o chão é de paver e quase não tem vaga pintada, a gente decidiu contar por fileira em vez de vaga por vaga.
 
 ## 3. As câmeras viram sensores de vaga  (0:40)
-Esse é o resultado, antes de explicar como chegamos nele. No meio, o mapa do campus com a ocupação de cada área: verde tem vaga, laranja tem pouca e vermelho está quase cheio. Do lado, a tela do guarda, com as sete câmeras ao mesmo tempo e cada fileira pintada da sua cor.
+Antes de explicar como funciona, queria mostrar onde a gente chegou. No meio, o mapa do campus com a ocupação de cada área: verde tem vaga, laranja tem pouca e vermelho está quase cheio. Do lado, a tela do guarda, com as sete câmeras ao mesmo tempo e cada fileira pintada da sua cor.
 
 ## 4. Da imagem da câmera à vaga livre  (1:00)
-São três passos. A gente pega uma foto de cada câmera a cada três segundos, porque carro estacionado não sai andando. O YOLO acha os veículos. E aí vem a parte nossa: desenhamos as fileiras de vagas na imagem e contamos quantos carros tem em cada uma. Vagas da fileira menos carros nela dá as vagas livres. E tem três cuidados: o sistema acompanha cada carro, só conta quem está parado há pelo menos 10 segundos e faz uma média de 2 minutos, para o número não ficar pulando.
+Funciona em três passos. A gente pega uma foto de cada câmera a cada três segundos, porque carro estacionado não sai andando. O YOLO encontra os veículos. Depois, a gente desenhou as fileiras de vagas na imagem e conta quantos carros tem em cada uma: as vagas da fileira menos os carros nela dá as vagas livres. E tem três cuidados: o sistema acompanha cada carro, só conta quem está parado há pelo menos 10 segundos e faz uma média de 2 minutos, para o número não ficar pulando.
 
 ## 5. O mesmo YOLO do professor, usado de outro jeito  (1:00)
-Todo mundo partiu do mesmo código do professor: o intelpark1 conta os carros numa área da imagem, e o intelpark2 conta quem passa por uma linha. A gente usou o mesmo YOLO26, só que numa versão menor, que roda no notebook sem placa de vídeo, e não treinou de novo. A diferença está em volta do modelo: em vez de uma área só, 17 fileiras, cada uma com o seu número de vagas; em vez de contar carros, a gente conta vagas livres; e só vale carro parado. E a linha do intelpark2 também está no sistema, na entrada da A/B.
+Assim como todo mundo, a gente partiu do código do professor, que foi uma ótima base: o intelpark1 conta os carros numa área da imagem, e o intelpark2 conta quem passa por uma linha. Usamos o mesmo YOLO26, numa versão menor, que roda no notebook sem placa de vídeo, e não treinamos de novo. O que a gente acrescentou foi em volta do modelo: em vez de uma área só, 17 fileiras, cada uma com o seu número de vagas; em vez de contar carros, contar vagas livres; e só contar carro parado. A linha do intelpark2 também está no sistema, na entrada da A/B.
 
 ## 6. Mesma imagem, duas respostas  (0:30)
-Aqui dá para ver a diferença na prática. É a mesma foto dos dois lados. À esquerda, do jeito do intelpark1: 25 veículos. Está certo, mas não diz onde parar. À direita, com as fileiras: 3 vagas livres de 28, duas na fileira da direita e uma lá no fundo.
+Aqui dá para comparar as duas formas na mesma foto. À esquerda, contando a área toda, como no intelpark1: 25 veículos. À direita, com as fileiras: 3 vagas livres de 28, duas na fileira da direita e uma lá no fundo. Assim o motorista também fica sabendo onde procurar.
 
 ## 7. Cada ajuste veio de um problema visto nos testes  (1:00)
 Tudo o que a gente mudou veio de um problema que apareceu nos testes. Vou contar dois. O primeiro: a gente achou que ia precisar clarear a imagem à noite. Mas, por causa dos postes, a imagem da noite é quase tão clara quanto a do dia, e clarear não ajudou. O que funcionou foi usar o horário para saber se é noite e deixar o modelo um pouco menos exigente nesse horário. O segundo: quando um carro passa na frente de outro, o de trás some por uns segundos, e parecia que tinha aberto uma vaga. Com a média de dois minutos, esse sobe e desce caiu mais ou menos quatro vezes.
@@ -41,7 +41,7 @@ Vídeo `slides/timelapse_h3.mp4` (toca sozinho no slide; refazer com `python ger
 E esse vídeo mostra esse mesmo dia, as 24 horas, em 40 segundos. Cada segundo é mais ou menos meia hora. Reparem: cada carro parado ganha um quadrado vermelho, a fileira muda de cor conforme vai enchendo, o número de vagas livres do lado vai mudando, e embaixo o gráfico vai se desenhando. Dá para ver a manhã enchendo, o almoço esvaziando e a noite enchendo de novo, com a troca de luz no meio.
 
 ## 11. Quem entra e quem sai da Área A/B  (0:40)
-Agora a linha, do jeito do intelpark2. A gente marcou uma linha na entrada da A/B, do lado da placa de lotado, e o sistema sabe se o carro entrou ou saiu pelo lado para onde ele foi. Entre seis e sete da noite passaram seis carros por ali, e o sistema contou os seis. Teve um caso em que ele se confundiu e contou uma saída e uma entrada para o mesmo carro. A gente resolveu com uma regra simples: se isso acontece em até três segundos, conta como um carro só.
+Agora a linha, que a gente aproveitou do intelpark2. Marcamos uma linha na entrada da A/B, do lado da placa de lotado, e o sistema sabe se o carro entrou ou saiu pelo lado para onde ele foi. Entre seis e sete da noite passaram seis carros por ali, e o sistema contou os seis. Teve um caso em que ele se confundiu e contou uma saída e uma entrada para o mesmo carro. A gente resolveu com uma regra simples: se isso acontece em até três segundos, conta como um carro só.
 
 ## 12. A linha conta quem passa, as câmeras conferem  (0:40)
 Por que usar a linha e as câmeras juntas? A linha conta quem entra e quem sai. Mas, se um carro entra por outro lugar, ela erra, e esse erro fica lá para sempre. As câmeras não têm esse problema, porque elas olham as fileiras e veem quantos carros estão parados. No gráfico, as duas começam a se separar, porque entraram carros pelo fundo, onde não tem linha. Às 18:16 a diferença passou de três carros por três minutos seguidos, e as câmeras corrigiram o número da linha. Depois disso, as duas andam juntas.
