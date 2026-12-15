@@ -22,7 +22,10 @@ videos = st.Page('paginas/videos.py', title='Configurar câmeras', icon=':materi
 
 def tela_login():
     """Tela de entrada: aluno, guarda e administração entram com usuário e senha."""
-    st.markdown('<div style="height:8vh"></div>', unsafe_allow_html=True)
+    # Sem menu lateral antes de entrar: ele ficaria vazio (só o logo)
+    st.markdown('<style>[data-testid="stSidebar"], [data-testid="stSidebarCollapsedControl"],'
+                '[data-testid="stExpandSidebarButton"], [data-testid="stHeader"] img {display:none !important}</style>'
+                '<div style="height:8vh"></div>', unsafe_allow_html=True)
     _, meio, _ = st.columns([1, 1.1, 1])
     with meio:
         st.image(f'{sistema.RAIZ}/assets/logo.svg', width=260)
