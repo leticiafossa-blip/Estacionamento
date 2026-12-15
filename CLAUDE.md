@@ -44,7 +44,7 @@ implementação 20%, apresentação 10%, trabalho em equipe 20%. Roteiro do rela
 - Linha + fileiras juntas (`sistema.controle_por_linha`, `portao_ate`): contador começa no número das fileiras,
   soma entradas/subtrai saídas e é corrigido pelas fileiras se divergir > 3 carros por 3 min seguidos (1 correção
   às 18:16 na A/B). O número de vagas livres do site continua vindo das fileiras; a linha aparece no painel do
-  guarda (bloco "Portão da Área A/B" na Visão geral, gráfico "Controle em números" no Histórico).
+  guarda (bloco "Portão da Área A/B" e gráfico "Controle em números", os dois na aba Histórico; em 15/12 a Visão geral trocou a tabela por fileira pelas miniaturas das 7 câmeras, e a tabela foi para a aba Câmeras).
 
 **Dados e relógio**
 - Vídeos: cortes de 1 h de 27/08/2026, 18:00–19:00 (`videos\<câmera>\corte_chXX.mp4`: ch87 A/B 1, ch88 A/B 2,

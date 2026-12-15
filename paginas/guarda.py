@@ -26,6 +26,27 @@ ocupacao = 1 - livres / capacidade if capacidade else 0
 periodo = estado['periodo'].iloc[0]
 ativas = estado['camera_id'].nunique()
 
+_imagens = {}
+
+
+def imagem_da(id_camera, config):
+    """Foto da câmera agora (tirada uma vez só e usada nas duas abas)."""
+    if id_camera not in _imagens:
+        sem_estado = estado[estado['camera_id'] == id_camera].empty
+        _imagens[id_camera] = None if sem_estado else sistema.imagem_camera(id_camera, config, hora, estado)
+    return _imagens[id_camera]
+
+
+def resumo_camera(id_camera, config):
+    """'X livres de Y' da câmera (ou da área, nas câmeras que olham o mesmo pátio)."""
+    area = areas[areas['area'] == config.get('area')]
+    if not area.empty and area['sobreposta'].iloc[0]:
+        a = area.iloc[0]
+        return f'área {int(a["livres"])}/{int(a["capacidade"])} livres'
+    da_camera = estado[estado['camera_id'] == id_camera]
+    return f'{int(da_camera["livres"].sum())}/{int(da_camera["capacidade"].sum())} livres'
+
+
 aba_geral, aba_cameras, aba_historico = st.tabs(['Visão geral', 'Câmeras', 'Histórico'])
 
 # ---------------------------------------------------------------------------
@@ -46,28 +67,19 @@ with aba_geral:
         ui.html(f'<div class="ei-card" style="padding:10px">{mapa.svg(areas, sistema.tema_escuro())}</div>')
     with coluna_dados:
         ui.html(ui.grade([ui.cartao_area(a, ui.observacao_area(a)) for a in areas.itertuples()], 3))
-        ui.html('<div style="height:14px"></div>' + ui.tabela_setores(estado))
-        # Linha do portão: quem entrou e saiu, comparado com a contagem das fileiras
-        for area, p in sistema.portao_ate(hora).items():
-            diferenca = p['linha'] - p['fileiras']
-            confere = ('confere com as câmeras' if abs(diferenca) <= sistema.TOLERANCIA_LINHA else
-                       f'{abs(diferenca)} carro(s) de diferença das câmeras')
-            ui.secao(f'Portão da Área {area}')
-            ui.html(ui.grade([
-                ui.kpi('Entradas', p['entradas'], 'desde o início da gravação'),
-                ui.kpi('Saídas', p['saidas'], 'desde o início da gravação'),
-                ui.kpi('Carros pelo portão', p['linha'], confere),
-                ui.kpi('Carros pelas fileiras', p['fileiras'], f'de {p["capacidade"]} vagas'),
-            ], 4))
-            if p['correcoes']:
-                ui.html(f'<div class="ei-obs" style="margin:8px 4px">O contador do portão foi acertado pelas '
-                        f'câmeras {p["correcoes"]} vez(es): algum carro passou sem ser visto ou usou '
-                        'outro acesso.</div>')
-        for a in areas[areas['sobreposta']].itertuples():
-            nomes = sorted(estado[estado['area'] == a.area]['camera'].unique())
-            ui.html(f'<div class="ei-obs" style="margin:8px 4px">{" e ".join(nomes)} enxergam o mesmo '
-                    f'estacionamento por ângulos diferentes: as linhas delas se sobrepõem, e o total da '
-                    f'Área {a.area} ({int(a.livres)} livres de {int(a.capacidade)}) junta as duas.</div>')
+        # As câmeras em miniatura, para o guarda ver o pátio de relance
+        ui.secao('Câmeras agora')
+        miniaturas = st.columns(3, gap='small')
+        for i, (id_camera, config) in enumerate(cameras.items()):
+            with miniaturas[i % 3]:
+                imagem = imagem_da(id_camera, config)
+                if imagem is None:
+                    ui.html(f'<div class="ei-card ei-vazio" style="padding:24px 8px"><b>{config["camera"]}</b>'
+                            'sem gravação neste horário</div>')
+                    continue
+                st.image(imagem, width='stretch')
+                ui.html(f'<div class="ei-cam"><span class="ei-ponto"></span><b>{config["camera"].replace("Estac. ", "")}</b>'
+                        f'<span>{resumo_camera(id_camera, config)}</span></div><div style="height:8px"></div>')
 
 # ---------------------------------------------------------------------------
 # Câmeras
@@ -81,7 +93,7 @@ with aba_cameras:
                 ui.html(f'<div class="ei-card ei-vazio" style="padding:40px 10px"><b>{config["camera"]}</b>'
                         'sem gravação neste horário</div>')
                 continue
-            imagem = sistema.imagem_camera(id_camera, config, hora, estado)
+            imagem = imagem_da(id_camera, config)
             if imagem is not None:
                 st.image(imagem, width='stretch')
             area = areas[areas['area'] == config.get('area')]
@@ -105,10 +117,35 @@ with aba_cameras:
             ui.html(f'<div class="ei-cam"><span class="ei-ponto"></span><b>{config["camera"]}</b>'
                     f'<span style="text-align:right">{texto}</span></div><div style="height:14px"></div>')
 
+    ui.secao('Detalhe por fileira')
+    ui.html(ui.tabela_setores(estado))
+    for a in areas[areas['sobreposta']].itertuples():
+        nomes = sorted(estado[estado['area'] == a.area]['camera'].unique())
+        ui.html(f'<div class="ei-obs" style="margin:8px 4px">{" e ".join(nomes)} enxergam o mesmo '
+                f'estacionamento por ângulos diferentes: as linhas delas se sobrepõem, e o total da '
+                f'Área {a.area} ({int(a.livres)} livres de {int(a.capacidade)}) junta as duas.</div>')
+
+
 # ---------------------------------------------------------------------------
 # Histórico
 # ---------------------------------------------------------------------------
 with aba_historico:
+    # Linha do portão: quem entrou e saiu, comparado com a contagem das fileiras
+    for area, p in sistema.portao_ate(hora).items():
+        diferenca = p['linha'] - p['fileiras']
+        confere = ('confere com as câmeras' if abs(diferenca) <= sistema.TOLERANCIA_LINHA else
+                   f'{abs(diferenca)} carro(s) de diferença das câmeras')
+        ui.secao(f'Portão da Área {area}')
+        ui.html(ui.grade([
+            ui.kpi('Entradas', p['entradas'], 'desde o início da gravação'),
+            ui.kpi('Saídas', p['saidas'], 'desde o início da gravação'),
+            ui.kpi('Carros pelo portão', p['linha'], confere),
+            ui.kpi('Carros pelas fileiras', p['fileiras'], f'de {p["capacidade"]} vagas'),
+        ], 4))
+        if p['correcoes']:
+            ui.html(f'<div class="ei-obs" style="margin:8px 4px">O contador do portão foi acertado pelas '
+                    f'câmeras {p["correcoes"]} vez(es): algum carro passou sem ser visto ou usou '
+                    'outro acesso.</div>')
     serie = sistema.serie_por_area('5min')
     figura = px.line(serie, x='horario', y='ocupacao', color='area',
                      labels={'horario': '', 'ocupacao': 'ocupação', 'area': 'Área'},
