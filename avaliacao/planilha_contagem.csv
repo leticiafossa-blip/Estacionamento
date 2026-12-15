@@ -1,38 +1,38 @@
 ﻿foto;camera;horario;numero_fileira;setor;carros_contados;avaliador;camera_id;tempo_s
-01_h1_1804.jpg;Estac. H 1;2026-08-27 18:04:50;1;H1 fileira esquerda (fundo);;;h1;291
-01_h1_1804.jpg;Estac. H 1;2026-08-27 18:04:50;2;H1 fileira direita (fundo);;;h1;291
-01_h1_1804.jpg;Estac. H 1;2026-08-27 18:04:50;3;H1 frente esquerda;;;h1;291
-01_h1_1804.jpg;Estac. H 1;2026-08-27 18:04:50;4;H1 frente direita;;;h1;291
+01_h1_1804.jpg;Estac. H 1;2026-08-27 18:04:50;1;H1 fileira esquerda (fundo);9;Claude (contagem nas fotos, conferir);h1;291
+01_h1_1804.jpg;Estac. H 1;2026-08-27 18:04:50;2;H1 fileira direita (fundo);5;Claude (contagem nas fotos, conferir);h1;291
+01_h1_1804.jpg;Estac. H 1;2026-08-27 18:04:50;3;H1 frente esquerda;1;Claude (contagem nas fotos, conferir);h1;291
+01_h1_1804.jpg;Estac. H 1;2026-08-27 18:04:50;4;H1 frente direita;1;Claude (contagem nas fotos, conferir);h1;291
 02_h1_1819.jpg;Estac. H 1;2026-08-27 18:19:51;1;H1 fileira esquerda (fundo);;;h1;1181
 02_h1_1819.jpg;Estac. H 1;2026-08-27 18:19:51;2;H1 fileira direita (fundo);;;h1;1181
 02_h1_1819.jpg;Estac. H 1;2026-08-27 18:19:51;3;H1 frente esquerda;;;h1;1181
 02_h1_1819.jpg;Estac. H 1;2026-08-27 18:19:51;4;H1 frente direita;;;h1;1181
-03_h1_1834.jpg;Estac. H 1;2026-08-27 18:34:49;1;H1 fileira esquerda (fundo);;;h1;2034
-03_h1_1834.jpg;Estac. H 1;2026-08-27 18:34:49;2;H1 fileira direita (fundo);;;h1;2034
-03_h1_1834.jpg;Estac. H 1;2026-08-27 18:34:49;3;H1 frente esquerda;;;h1;2034
-03_h1_1834.jpg;Estac. H 1;2026-08-27 18:34:49;4;H1 frente direita;;;h1;2034
+03_h1_1834.jpg;Estac. H 1;2026-08-27 18:34:49;1;H1 fileira esquerda (fundo);10;Claude (contagem nas fotos, conferir);h1;2034
+03_h1_1834.jpg;Estac. H 1;2026-08-27 18:34:49;2;H1 fileira direita (fundo);6;Claude (contagem nas fotos, conferir);h1;2034
+03_h1_1834.jpg;Estac. H 1;2026-08-27 18:34:49;3;H1 frente esquerda;1;Claude (contagem nas fotos, conferir);h1;2034
+03_h1_1834.jpg;Estac. H 1;2026-08-27 18:34:49;4;H1 frente direita;1;Claude (contagem nas fotos, conferir);h1;2034
 04_h1_1849.jpg;Estac. H 1;2026-08-27 18:49:42;1;H1 fileira esquerda (fundo);;;h1;2660
 04_h1_1849.jpg;Estac. H 1;2026-08-27 18:49:42;2;H1 fileira direita (fundo);;;h1;2660
 04_h1_1849.jpg;Estac. H 1;2026-08-27 18:49:42;3;H1 frente esquerda;;;h1;2660
 04_h1_1849.jpg;Estac. H 1;2026-08-27 18:49:42;4;H1 frente direita;;;h1;2660
-05_h2_1804.jpg;Estac. H 2;2026-08-27 18:04:55;1;H2 fileira esquerda;;;h2;278
-05_h2_1804.jpg;Estac. H 2;2026-08-27 18:04:55;2;H2 fundo (muro);;;h2;278
-05_h2_1804.jpg;Estac. H 2;2026-08-27 18:04:55;3;H2 fileira direita;;;h2;278
+05_h2_1804.jpg;Estac. H 2;2026-08-27 18:04:55;1;H2 fileira esquerda;5;Claude (contagem nas fotos, conferir);h2;278
+05_h2_1804.jpg;Estac. H 2;2026-08-27 18:04:55;2;H2 fundo (muro);1;Claude (contagem nas fotos, conferir);h2;278
+05_h2_1804.jpg;Estac. H 2;2026-08-27 18:04:55;3;H2 fileira direita;14;Claude (contagem nas fotos, conferir);h2;278
 06_h2_1819.jpg;Estac. H 2;2026-08-27 18:19:57;1;H2 fileira esquerda;;;h2;1127
 06_h2_1819.jpg;Estac. H 2;2026-08-27 18:19:57;2;H2 fundo (muro);;;h2;1127
 06_h2_1819.jpg;Estac. H 2;2026-08-27 18:19:57;3;H2 fileira direita;;;h2;1127
-07_h2_1834.jpg;Estac. H 2;2026-08-27 18:34:47;1;H2 fileira esquerda;;;h2;2013
-07_h2_1834.jpg;Estac. H 2;2026-08-27 18:34:47;2;H2 fundo (muro);;;h2;2013
-07_h2_1834.jpg;Estac. H 2;2026-08-27 18:34:47;3;H2 fileira direita;;;h2;2013
+07_h2_1834.jpg;Estac. H 2;2026-08-27 18:34:47;1;H2 fileira esquerda;9;Claude (contagem nas fotos, conferir);h2;2013
+07_h2_1834.jpg;Estac. H 2;2026-08-27 18:34:47;2;H2 fundo (muro);4;Claude (contagem nas fotos, conferir);h2;2013
+07_h2_1834.jpg;Estac. H 2;2026-08-27 18:34:47;3;H2 fileira direita;14;Claude (contagem nas fotos, conferir);h2;2013
 08_h2_1849.jpg;Estac. H 2;2026-08-27 18:49:35;1;H2 fileira esquerda;;;h2;2575
 08_h2_1849.jpg;Estac. H 2;2026-08-27 18:49:35;2;H2 fundo (muro);;;h2;2575
 08_h2_1849.jpg;Estac. H 2;2026-08-27 18:49:35;3;H2 fileira direita;;;h2;2575
-09_h3_1804.jpg;Estac. H 3;2026-08-27 18:04:59;1;H3 fileira esquerda;;;h3;14005
-09_h3_1804.jpg;Estac. H 3;2026-08-27 18:04:59;2;H3 fileira direita;;;h3;14005
+09_h3_1804.jpg;Estac. H 3;2026-08-27 18:04:59;1;H3 fileira esquerda;3;Claude (contagem nas fotos, conferir);h3;14005
+09_h3_1804.jpg;Estac. H 3;2026-08-27 18:04:59;2;H3 fileira direita;8;Claude (contagem nas fotos, conferir);h3;14005
 10_h3_1819.jpg;Estac. H 3;2026-08-27 18:19:59;1;H3 fileira esquerda;;;h3;14772
 10_h3_1819.jpg;Estac. H 3;2026-08-27 18:19:59;2;H3 fileira direita;;;h3;14772
-11_h3_1834.jpg;Estac. H 3;2026-08-27 18:34:59;1;H3 fileira esquerda;;;h3;15631
-11_h3_1834.jpg;Estac. H 3;2026-08-27 18:34:59;2;H3 fileira direita;;;h3;15631
+11_h3_1834.jpg;Estac. H 3;2026-08-27 18:34:59;1;H3 fileira esquerda;6;Claude (contagem nas fotos, conferir);h3;15631
+11_h3_1834.jpg;Estac. H 3;2026-08-27 18:34:59;2;H3 fileira direita;12;Claude (contagem nas fotos, conferir);h3;15631
 12_h3_1849.jpg;Estac. H 3;2026-08-27 18:49:59;1;H3 fileira esquerda;;;h3;16048
 12_h3_1849.jpg;Estac. H 3;2026-08-27 18:49:59;2;H3 fileira direita;;;h3;16048
 13_h3_0847.jpg;Estac. H 3;2026-08-27 08:47:35;1;H3 fileira esquerda;;;h3;4114
@@ -43,35 +43,35 @@
 15_h3_1355.jpg;Estac. H 3;2026-08-27 13:55:04;2;H3 fileira direita;;;h3;10069
 16_h3_1625.jpg;Estac. H 3;2026-08-27 16:25:00;1;H3 fileira esquerda;;;h3;11716
 16_h3_1625.jpg;Estac. H 3;2026-08-27 16:25:00;2;H3 fileira direita;;;h3;11716
-17_ab1_1804.jpg;Estac. A/B 1;2026-08-27 18:04:50;1;A/B1 fileira da calçada;;;ab1;291
-17_ab1_1804.jpg;Estac. A/B 1;2026-08-27 18:04:50;2;A/B1 fileira do prédio;;;ab1;291
+17_ab1_1804.jpg;Estac. A/B 1;2026-08-27 18:04:50;1;A/B1 fileira da calçada;5;Claude (contagem nas fotos, conferir);ab1;291
+17_ab1_1804.jpg;Estac. A/B 1;2026-08-27 18:04:50;2;A/B1 fileira do prédio;8;Claude (contagem nas fotos, conferir);ab1;291
 18_ab1_1819.jpg;Estac. A/B 1;2026-08-27 18:19:51;1;A/B1 fileira da calçada;;;ab1;1192
 18_ab1_1819.jpg;Estac. A/B 1;2026-08-27 18:19:51;2;A/B1 fileira do prédio;;;ab1;1192
-19_ab1_1834.jpg;Estac. A/B 1;2026-08-27 18:34:51;1;A/B1 fileira da calçada;;;ab1;2093
-19_ab1_1834.jpg;Estac. A/B 1;2026-08-27 18:34:51;2;A/B1 fileira do prédio;;;ab1;2093
+19_ab1_1834.jpg;Estac. A/B 1;2026-08-27 18:34:51;1;A/B1 fileira da calçada;5;Claude (contagem nas fotos, conferir);ab1;2093
+19_ab1_1834.jpg;Estac. A/B 1;2026-08-27 18:34:51;2;A/B1 fileira do prédio;8;Claude (contagem nas fotos, conferir);ab1;2093
 20_ab1_1849.jpg;Estac. A/B 1;2026-08-27 18:49:52;1;A/B1 fileira da calçada;;;ab1;2994
 20_ab1_1849.jpg;Estac. A/B 1;2026-08-27 18:49:52;2;A/B1 fileira do prédio;;;ab1;2994
-21_ab2_1804.jpg;Estac. A/B 2;2026-08-27 18:04:49;1;A/B2 fileira do fundo;;;ab2;291
-21_ab2_1804.jpg;Estac. A/B 2;2026-08-27 18:04:49;2;A/B2 fileira diagonal;;;ab2;291
+21_ab2_1804.jpg;Estac. A/B 2;2026-08-27 18:04:49;1;A/B2 fileira do fundo;12;Claude (contagem nas fotos, conferir);ab2;291
+21_ab2_1804.jpg;Estac. A/B 2;2026-08-27 18:04:49;2;A/B2 fileira diagonal;8;Claude (contagem nas fotos, conferir);ab2;291
 22_ab2_1819.jpg;Estac. A/B 2;2026-08-27 18:19:50;1;A/B2 fileira do fundo;;;ab2;1191
 22_ab2_1819.jpg;Estac. A/B 2;2026-08-27 18:19:50;2;A/B2 fileira diagonal;;;ab2;1191
-23_ab2_1834.jpg;Estac. A/B 2;2026-08-27 18:34:50;1;A/B2 fileira do fundo;;;ab2;2091
-23_ab2_1834.jpg;Estac. A/B 2;2026-08-27 18:34:50;2;A/B2 fileira diagonal;;;ab2;2091
+23_ab2_1834.jpg;Estac. A/B 2;2026-08-27 18:34:50;1;A/B2 fileira do fundo;12;Claude (contagem nas fotos, conferir);ab2;2091
+23_ab2_1834.jpg;Estac. A/B 2;2026-08-27 18:34:50;2;A/B2 fileira diagonal;8;Claude (contagem nas fotos, conferir);ab2;2091
 24_ab2_1849.jpg;Estac. A/B 2;2026-08-27 18:49:49;1;A/B2 fileira do fundo;;;ab2;2991
 24_ab2_1849.jpg;Estac. A/B 2;2026-08-27 18:49:49;2;A/B2 fileira diagonal;;;ab2;2991
-25_c_rampa_1804.jpg;Estac. C Rampa;2026-08-27 18:04:58;1;C Rampa fileira da frente;;;c_rampa;218
-25_c_rampa_1804.jpg;Estac. C Rampa;2026-08-27 18:04:58;2;C Rampa fundo (trailer);;;c_rampa;218
+25_c_rampa_1804.jpg;Estac. C Rampa;2026-08-27 18:04:58;1;C Rampa fileira da frente;6;Claude (contagem nas fotos, conferir);c_rampa;218
+25_c_rampa_1804.jpg;Estac. C Rampa;2026-08-27 18:04:58;2;C Rampa fundo (trailer);5;Claude (contagem nas fotos, conferir);c_rampa;218
 26_c_rampa_1819.jpg;Estac. C Rampa;2026-08-27 18:19:50;1;C Rampa fileira da frente;;;c_rampa;996
 26_c_rampa_1819.jpg;Estac. C Rampa;2026-08-27 18:19:50;2;C Rampa fundo (trailer);;;c_rampa;996
-27_c_rampa_1834.jpg;Estac. C Rampa;2026-08-27 18:34:53;1;C Rampa fileira da frente;;;c_rampa;1882
-27_c_rampa_1834.jpg;Estac. C Rampa;2026-08-27 18:34:53;2;C Rampa fundo (trailer);;;c_rampa;1882
+27_c_rampa_1834.jpg;Estac. C Rampa;2026-08-27 18:34:53;1;C Rampa fileira da frente;6;Claude (contagem nas fotos, conferir);c_rampa;1882
+27_c_rampa_1834.jpg;Estac. C Rampa;2026-08-27 18:34:53;2;C Rampa fundo (trailer);5;Claude (contagem nas fotos, conferir);c_rampa;1882
 28_c_rampa_1849.jpg;Estac. C Rampa;2026-08-27 18:49:09;1;C Rampa fileira da frente;;;c_rampa;2110
 28_c_rampa_1849.jpg;Estac. C Rampa;2026-08-27 18:49:09;2;C Rampa fundo (trailer);;;c_rampa;2110
-29_c_esc_1804.jpg;Estac. C Esc.;2026-08-27 18:04:52;1;C Esc fileira do fundo;;;c_esc;291
-29_c_esc_1804.jpg;Estac. C Esc.;2026-08-27 18:04:52;2;C Esc fileira da van;;;c_esc;291
+29_c_esc_1804.jpg;Estac. C Esc.;2026-08-27 18:04:52;1;C Esc fileira do fundo;14;Claude (contagem nas fotos, conferir);c_esc;291
+29_c_esc_1804.jpg;Estac. C Esc.;2026-08-27 18:04:52;2;C Esc fileira da van;7;Claude (contagem nas fotos, conferir);c_esc;291
 30_c_esc_1819.jpg;Estac. C Esc.;2026-08-27 18:19:52;1;C Esc fileira do fundo;;;c_esc;1191
 30_c_esc_1819.jpg;Estac. C Esc.;2026-08-27 18:19:52;2;C Esc fileira da van;;;c_esc;1191
-31_c_esc_1834.jpg;Estac. C Esc.;2026-08-27 18:34:52;1;C Esc fileira do fundo;;;c_esc;2091
-31_c_esc_1834.jpg;Estac. C Esc.;2026-08-27 18:34:52;2;C Esc fileira da van;;;c_esc;2091
+31_c_esc_1834.jpg;Estac. C Esc.;2026-08-27 18:34:52;1;C Esc fileira do fundo;14;Claude (contagem nas fotos, conferir);c_esc;2091
+31_c_esc_1834.jpg;Estac. C Esc.;2026-08-27 18:34:52;2;C Esc fileira da van;6;Claude (contagem nas fotos, conferir);c_esc;2091
 32_c_esc_1849.jpg;Estac. C Esc.;2026-08-27 18:49:51;1;C Esc fileira do fundo;;;c_esc;2991
 32_c_esc_1849.jpg;Estac. C Esc.;2026-08-27 18:49:51;2;C Esc fileira da van;;;c_esc;2991

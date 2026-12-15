@@ -7,7 +7,7 @@ Imagens dos slides: pasta `slides/` (`fotos/` = imagens tiradas dos vídeos; `si
 
 Tempo total: cerca de 5 minutos (13 slides). Cada slide abaixo tem o que falar; o mesmo texto está nas notas do apresentador.
 
-Grupo: Leticia Barcellos (slides 1–6) e Mateus Vargas (slides 7–13). Item para preencher antes: erro médio do acerto (slide 11, depois da planilha de contagem).
+Grupo: Leticia Barcellos (slides 1–6) e Mateus Vargas (slides 7–13). Erro médio do acerto (slide 11): 0,9 carro por fileira, em 34 fileiras de 14 fotos (planilha avaliacao/planilha_contagem.csv).
 
 ## 1. IntelPark  (0:15)
 Boa noite, pessoal. Eu sou a Leticia, e esse é o Mateus. Vamos mostrar o IntelPark, o caminho que o nosso grupo seguiu no projeto do estacionamento.
@@ -38,16 +38,16 @@ A linha e as câmeras se ajudam. Se um carro entra por outro lugar, a linha erra
 Na área H a gente não colocou linha porque a entrada fica na borda da imagem: o carro aparece no canto e já vira para as vagas. Para ter linha lá, seria preciso uma câmera virada para a entrada.
 
 ## 10. Uma tela para o aluno, outra para o guarda  (0:15)
-No final, tudo vira um site: uma tela para o aluno ver as vagas livres e o mapa, e um painel para o guarda acompanhar as câmeras.
+No final, tudo vira um site. O aluno vê quantas vagas tem, qual área é a melhor e o mapa. O guarda vê o mapa e as sete câmeras ao mesmo tempo. Cada um entra com o seu login, e o aluno só vê números: as imagens das câmeras, que mostram pessoas e placas, ficam só com o guarda e a administração.
 
 ## 11. O que o sistema já processou  (0:20)
-Processamos as sete câmeras, quase doze horas de vídeo. Conferimos nove situações na imagem e as seis passagens da linha. E, comparando com a nossa contagem manual, o erro médio foi de [preencher] carro por fileira.
+Processamos as sete câmeras, quase doze horas de vídeo. Conferimos nove situações na imagem e as seis passagens da linha. E contamos os carros em 14 fotos, uma de cada câmera às 18h04 e às 18h34: o sistema errou em média menos de 1 carro por fileira. Metade das fileiras deu exato. O pior caso foi a H 3 à noite, onde os carros do fundo ficam escondidos.
 
 ## 12. O que ainda falta para usar de verdade  (0:15)
 Ainda falta ligar nas câmeras ao vivo, colocar câmeras viradas para as entradas e rodar o dia inteiro em todas as câmeras. O sistema já está pronto para isso.
 
-## 13. Quem apresentou  (0:10)
-Mateus: "Esse trabalho foi feito por nós dois." Os dois: "Obrigado! Se tiverem perguntas, a gente responde."
+## 13. Quem fez o quê  (0:15)
+Mateus: "Eu fiz o levantamento das vagas, a Leticia cuidou do visual do site, e a validação e as decisões, como a linha do portão, a gente fez junto." Os dois: "Obrigado! Se tiverem perguntas, a gente responde."
 
 ## Demonstração no site (sem slide; só se der tempo)  (4:00)
 Troque para o site. Siga a ordem: 1) Vagas agora: total, melhor opção, mapa; explique o "~" das vagas estimadas. 2) Painel do guarda: Direcionar para, bloco Portão da Área A/B, aba Câmeras com a linha azul na A/B 1, aba Histórico. 3) Configurar câmeras, Relógio do site: começar às 18:00 em 30× e voltar ao painel; os números mudam sozinhos. No fim, Voltar ao tempo real. 4) Detecção dos carros: Estac. H 2 ou C Esc., Iniciar; se estiver lento, modo Vídeo já anotado. Cerca de 4 minutos.

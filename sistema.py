@@ -738,7 +738,7 @@ def resultado_avaliacao():
     df = df.dropna(subset=['sistema'])
     df['erro'] = df['sistema'] - df['real']
     df['erro_abs'] = df['erro'].abs()
-    hora = pd.to_datetime(df['horario']).dt.hour
+    hora = pd.to_datetime(df['horario'], format='mixed').dt.hour  # a planilha e o CSV antigo gravam o horário de jeitos diferentes
     df['periodo'] = np.where((hora >= 18) | (hora < 6), 'noite', 'dia')
     return df
 
