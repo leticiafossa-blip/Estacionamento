@@ -5,49 +5,49 @@ Versão para o grupo ler, comentar e dividir as falas: [Roteiro da apresentaçã
 Slides: artefato **Estacionamento Inteligente — apresentação** (link no Claude; dá para apresentar direto ou baixar em PowerPoint/PDF).
 Imagens dos slides: pasta `slides/` (`fotos/` = imagens tiradas dos vídeos; `site_*.png` = telas do site; gráficos `.png`).
 
-Tempo total: cerca de 5 minutos (13 slides). Cada slide abaixo tem o que falar; o mesmo texto está nas notas do apresentador.
+Tempo total: cerca de 9 minutos (13 slides): Leticia 1–6 (4 min), Mateus 7–13 (5 min). Cada slide abaixo tem o que falar; o mesmo texto está nas notas do apresentador.
 
 Grupo: Leticia Barcellos (slides 1–6) e Mateus Vargas (slides 7–13). Erro médio do acerto (slide 11): 0,9 carro por fileira, em 34 fileiras de 14 fotos (planilha avaliacao/planilha_contagem.csv).
 
-## 1. IntelPark  (0:15)
-Boa noite, pessoal. Eu sou a Leticia, e esse é o Mateus. Vamos mostrar o IntelPark, o caminho que o nosso grupo seguiu no projeto do estacionamento.
+## 1. IntelPark  (0:20)
+Boa noite, pessoal. Eu sou a Leticia Barcellos, e esse é o Mateus Vargas. O nosso projeto se chama IntelPark. A ideia é simples: o SENAI já tem câmeras de segurança apontadas para o estacionamento, e nós quisemos usar essas mesmas câmeras para descobrir onde ainda há vaga livre, sem instalar nenhum sensor novo. Nos próximos minutos vamos mostrar o problema, como o sistema funciona, os ajustes que fizemos e os resultados.
 
-## 2. À noite, ninguém sabe onde há vaga  (0:20)
-Dois detalhes guiaram o nosso trabalho. A gente contou as vagas uma a uma no local: são 170, em três áreas. Mas, como o chão quase não tem vaga pintada, a câmera não tem como marcar cada vaga. Então o sistema olha a fileira: conta os carros parados nela e compara com quantas vagas ela tem.
+## 2. À noite, ninguém sabe onde há vaga  (0:45)
+Começando pelo problema. Quem estuda à noite aqui conhece bem: a gente chega em cima da hora, o estacionamento está quase cheio e não tem como saber em qual área ainda sobra vaga. Então o motorista roda as três áreas procurando e acaba chegando atrasado na aula. O guarda também não consegue ajudar muito, porque de onde ele está só enxerga um pedaço do estacionamento. Para entender o tamanho disso, nós fomos até o local e contamos as vagas uma a uma: são 170, divididas em três áreas, a H com 90, a A/B com 32 e a C com 48. E já existem 7 câmeras cobrindo essas áreas. Um detalhe importante: o chão é de paver e quase não tem vaga pintada. Por isso, na imagem, a câmera não tem como marcar cada vaga separada. A solução foi olhar a fileira inteira: o sistema conta os carros parados em cada fileira e compara com quantas vagas aquela fileira tem.
 
-## 3. Da imagem da câmera à vaga livre  (0:25)
-O sistema funciona assim: a cada três segundos ele pega uma foto de cada câmera, o YOLO acha os carros, e o sistema conta quantos estão parados em cada fileira. As vagas da fileira menos os carros parados dá as vagas livres.
+## 3. Da imagem da câmera à vaga livre  (0:50)
+Agora, como o sistema funciona, em três passos. Primeiro, a câmera: o sistema pega uma imagem a cada 3 segundos. Não precisa de todos os quadros do vídeo, porque um carro estacionado não sai do lugar de um segundo para o outro, e assim o processamento fica leve. Segundo, a detecção: em cada imagem, o YOLO26, um modelo de inteligência artificial que já vem treinado, encontra os veículos, carros, motos, ônibus e caminhões, e diz o quanto tem certeza de cada um. Terceiro, as fileiras: o sistema vê em qual fileira cada carro está, pelo ponto onde o carro toca o chão, e conta quantos estão parados. As vagas da fileira menos os carros parados dá as vagas livres. Embaixo estão três cuidados que fazem diferença. Um rastreador, o ByteTrack, segue cada carro de uma imagem para a outra. Só conta como estacionado o carro parado há pelo menos 10 segundos, então quem está só passando pelo corredor não ocupa vaga. E o número passa por uma suavização de 2 minutos, para não aparecer uma vaga fantasma quando um carro some da imagem por um instante, escondido atrás de outro.
 
-## 4. Mesma imagem, duas respostas  (0:25)
-Partimos do código do professor, com o mesmo YOLO, e o que acrescentamos foram as fileiras. Na mesma foto: contando a área toda, são 25 veículos. Com as fileiras, dá para ver que sobram 3 vagas de 28, e onde elas estão.
+## 4. Mesma imagem, duas respostas  (0:40)
+Esse slide mostra por que as fileiras fazem diferença. Nós partimos do código que o professor passou em aula, com o mesmo modelo YOLO. Lá, a contagem era feita numa área única. Aqui é a mesma foto da câmera H 2, contada dos dois jeitos. À esquerda, a área única diz 25 veículos. Isso informa quantos carros há, mas não diz onde ainda sobra lugar, e um carro que está só passando também entra na conta. À direita, com as fileiras, a resposta muda: são 3 vagas livres de 28, sendo 2 na fileira da direita, 1 no fundo e nenhuma na esquerda. Para quem está procurando vaga, é essa informação que importa.
 
-## 5. Carro pequeno no fundo: recortar e ampliar  (0:20)
-Um ajuste que fez diferença: na fileira do fundo, os carros aparecem pequenos e o modelo achava só três ou quatro. Recortando e aumentando esse pedaço, ele passou a achar de oito a onze.
+## 5. Carro pequeno no fundo: recortar e ampliar  (0:40)
+Um dos ajustes que mais fez diferença foi este. Na câmera C Escada, a última fileira fica muito longe. Os carros ali aparecem pequenos, com poucos pixels, e ficam um atrás do outro, então o modelo só encontrava 3 ou 4 carros nessa fileira, mesmo com ela cheia. A solução foi recortar só esse pedaço da imagem, ampliar 3 vezes e rodar o YOLO de novo nele. Com isso, ele passou a encontrar de 8 a 11 carros. Nós também testamos o zoom em outras câmeras, como a C Rampa, e lá piorou, porque os carros já aparecem grandes. Então ele ficou ligado só onde ajuda.
 
-## 6. 24 horas da H 3 em 40 segundos  (0:45)
+## 6. 24 horas da H 3 em 40 segundos  (0:50)
 Vídeo `slides/timelapse_h3.mp4` (toca sozinho no slide; refazer com `python gerar_timelapse.py`).
-E o sistema funciona de dia e de noite. Esse vídeo mostra as 24 horas de uma câmera em 40 segundos: de manhã enche, no almoço esvazia, e o pico é às oito da noite. Agora o Mateus continua.
+Por último, da minha parte: o sistema precisa funcionar de dia e de noite. À noite a imagem muda bastante, os postes ofuscam e os faróis refletem. Por isso o sistema usa o horário da gravação para saber se é noite, e à noite ele aceita detecções com um pouco menos de certeza. Esse vídeo mostra as 24 horas de uma câmera, a H 3, em 40 segundos. As caixas vermelhas são os carros que o YOLO encontrou parados. A cor de cada fileira mostra a situação: verde tem vaga, amarelo está quase cheia e vermelho está lotada. E embaixo vai sendo desenhada a curva do dia: de madrugada está vazio, de manhã enche, na hora do almoço esvazia um pouco e o pico é no começo da noite. (Esperar o vídeo terminar.) Agora o Mateus continua.
 
-## 7. Quem entra e quem sai da Área A/B  (0:20)
-Obrigado, Leticia. Também usamos a linha do código do professor, na entrada da área A/B. Entre seis e sete da noite passaram seis carros por ali, e o sistema contou os seis.
+## 7. Quem entra e quem sai da Área A/B  (0:45)
+Obrigado, Leticia. Além das fileiras, nós também usamos a ideia da linha de passagem, que estava no segundo código do professor. Ela é essa linha azul, na entrada da área A/B, ao lado da placa de LOTADO. Quando um carro cruza a linha, o sistema vê de que lado ele veio e sabe se foi uma entrada ou uma saída. Entre as seis e as sete da noite, nós assistimos o vídeo e anotamos todas as passagens: foram seis, três saídas e três entradas. O sistema contou as seis. Em uma delas, às 18:23, o rastreador trocou o número do carro bem em cima da linha e contou uma saída e uma entrada ao mesmo tempo. Nós corrigimos isso: duas passagens em sentidos opostos em até 3 segundos agora contam como uma só.
 
-## 8. A linha conta quem passa, as câmeras conferem  (0:20)
-A linha e as câmeras se ajudam. Se um carro entra por outro lugar, a linha erra; as câmeras veem os carros parados e corrigem esse número, como aconteceu às 18:16.
+## 8. A linha conta quem passa, as câmeras conferem  (0:45)
+Aqui a linha e as câmeras trabalham juntas. Esse gráfico mostra dois números ao longo da hora. Em laranja está o do portão: ele começa com a quantidade de carros que as câmeras viam, soma quem entra e subtrai quem sai. Em azul está o das câmeras, que contam os carros parados nas fileiras. A linha sozinha tem um problema: se um carro entra por outro acesso, ela não vê, e o erro vai se acumulando. Então, se os dois números ficam mais de 3 carros diferentes por 3 minutos seguidos, vale o das câmeras, e o contador do portão é corrigido. Isso aconteceu uma vez, às 18:16. As vagas livres que aparecem no site vêm sempre das fileiras; a linha é um controle a mais para o guarda.
 
-## 9. Por que a Área H não tem linha  (0:20)
-Na área H a gente não colocou linha porque a entrada fica na borda da imagem: o carro aparece no canto e já vira para as vagas. Para ter linha lá, seria preciso uma câmera virada para a entrada.
+## 9. Por que a Área H não tem linha  (0:40)
+Uma pergunta natural é por que a linha só existe na A/B. Esse desenho mostra o caminho de cada carro que se moveu na câmera H 1 entre 18h e 18h30. O único acesso da área H fica na borda da imagem: a rua de onde os carros vêm está fora do quadro. O carro aparece no canto e já vira para as fileiras do fundo, então não existe um ponto na imagem por onde todos passem para colocar a linha. E ao vivo seria igual, porque isso depende de onde a câmera está, não do modelo. Na área C acontece algo parecido: a entrada fica atrás de bandeiras e postes. Já na A/B o portão fica no meio da imagem, e por isso lá funcionou. Com uma câmera de frente para cada portão, a mesma linha funcionaria nas três áreas.
 
-## 10. Uma tela para o aluno, outra para o guarda  (0:15)
-No final, tudo vira um site. O aluno vê quantas vagas tem, qual área é a melhor e o mapa. O guarda vê o mapa e as sete câmeras ao mesmo tempo. Cada um entra com o seu login, e o aluno só vê números: as imagens das câmeras, que mostram pessoas e placas, ficam só com o guarda e a administração.
+## 10. Uma tela para o aluno, outra para o guarda  (0:50)
+Tudo isso vira um site, pensado para quem vai usar no dia a dia. À esquerda está a tela do aluno. Ela mostra quantas vagas livres há em cada área, qual é a melhor opção naquele momento e o mapa do campus pintado pela ocupação. O aluno só vê números e o mapa, nunca a imagem das câmeras. À direita está o painel do guarda. Ele vê o mapa e as sete câmeras ao mesmo tempo, com as fileiras pintadas, e ainda tem o histórico e as entradas e saídas do portão. Cada pessoa entra com o seu login: aluno, guarda ou administração. Fizemos assim por causa da LGPD: as imagens das câmeras mostram pessoas e placas de carro, então ficam só com quem realmente precisa delas, que é o guarda e a administração. E o site se atualiza sozinho a cada 10 segundos.
 
-## 11. O que o sistema já processou  (0:20)
-Processamos as sete câmeras, quase doze horas de vídeo. Conferimos nove situações na imagem e as seis passagens da linha. E contamos os carros em 14 fotos, uma de cada câmera às 18h04 e às 18h34: o sistema errou em média menos de 1 carro por fileira. Metade das fileiras deu exato. O pior caso foi a H 3 à noite, onde os carros do fundo ficam escondidos.
+## 11. O que o sistema já processou  (0:55)
+Agora os resultados. Calibramos as 7 câmeras, nas 3 áreas, com 17 fileiras e as 170 vagas. Processamos quase 12 horas de vídeo, mais de 13 mil imagens: uma hora de cada câmera, das 18h às 19h, e as 24 horas da H 3. Para saber se o sistema acerta, conferimos de três jeitos. Primeiro, separamos 9 situações que tinham dado problema e conferimos na imagem; toda vez que mudamos alguma coisa elas são testadas de novo, e as 9 continuam certas. Segundo, as 6 passagens pelo portão, todas contadas. E terceiro, pegamos 14 fotos, uma de cada câmera às 18h04 e às 18h34, contamos os carros de cada fileira olhando a imagem ampliada, com ajuda de IA, e comparamos com o que o sistema mostrava no mesmo segundo. O erro médio foi de 0,9 carro por fileira, ou seja, menos de um carro. Metade das fileiras deu exata, e quase todas ficaram com no máximo 2 carros de diferença. O pior caso foi a H 3 à noite, na fileira do fundo, onde um carro esconde o outro.
 
-## 12. O sistema funciona, e dá para ir além  (0:15)
-O sistema já funciona do jeito que está: lê as gravações e mostra as vagas. Aqui mostramos como ele pode crescer, se o SENAI quiser usar: ligar direto nas câmeras ao vivo, ter uma câmera de frente para cada entrada e rodar o dia inteiro em todas. Nada disso muda o que já está pronto.
+## 12. O sistema funciona, e dá para ir além  (0:40)
+O sistema funciona do jeito que está: ele lê as gravações e mostra as vagas. Mas é importante ser honesto sobre os limites. Em fileiras muito distantes ou escondidas, ele pode errar 1 ou 2 carros. E algumas vagas ficam fora da visão das câmeras; essas o sistema estima pela ocupação das vagas que ele vê, e por isso o site mostra um til antes do total. Do lado direito estão ideias para levar o sistema além, se o SENAI quiser usar de verdade: ligar direto nas câmeras ao vivo, colocar uma câmera de frente para os portões da H e da C, treinar o modelo com imagens do próprio estacionamento e rodar as 24 horas em todas as câmeras, como já fizemos na H 3. Nada disso muda o que já está pronto; é só como ele pode crescer.
 
-## 13. Quem fez o quê  (0:15)
-Mateus: "Eu fiz o levantamento das vagas, a Leticia cuidou do visual do site, e a validação e as decisões, como a linha do portão, a gente fez junto." Os dois: "Obrigado! Se tiverem perguntas, a gente responde."
+## 13. Quem fez o quê  (0:25)
+Mateus: "Para fechar, quem fez o quê. Eu fiz o levantamento das vagas no campus: contei as vagas de cada área e quantas cabem em cada fileira. A Leticia cuidou do visual do site, as telas do aluno e do guarda. E a validação, conferindo o site e as vagas câmera por câmera, e as decisões do projeto, como colocar a linha no portão da A/B, nós fizemos juntos." Os dois: "Obrigado! Se tiverem alguma pergunta, a gente responde."
 
 ## Demonstração no site (sem slide; só se der tempo)  (4:00)
 Troque para o site. Siga a ordem: 1) Vagas agora: total, melhor opção, mapa; explique o "~" das vagas estimadas. 2) Painel do guarda: Direcionar para, bloco Portão da Área A/B, aba Câmeras com a linha azul na A/B 1, aba Histórico. 3) Configurar câmeras, Relógio do site: começar às 18:00 em 30× e voltar ao painel; os números mudam sozinhos. No fim, Voltar ao tempo real. 4) Detecção dos carros: Estac. H 2 ou C Esc., Iniciar; se estiver lento, modo Vídeo já anotado. Cerca de 4 minutos.
