@@ -9,8 +9,8 @@ Tempo total: cerca de 5 minutos (13 slides). Cada slide abaixo tem o que falar; 
 
 Grupo: Leticia Barcellos (slides 1–6) e Mateus Vargas (slides 7–13). Item para preencher antes: erro médio do acerto (slide 11, depois da planilha de contagem).
 
-## 1. Estacionamento Inteligente  (0:15)
-Boa noite, pessoal. Eu sou a Leticia, e esse é o Mateus. Vamos mostrar o caminho que o nosso grupo seguiu no projeto do estacionamento.
+## 1. IntelPark  (0:15)
+Boa noite, pessoal. Eu sou a Leticia, e esse é o Mateus. Vamos mostrar o IntelPark, o caminho que o nosso grupo seguiu no projeto do estacionamento.
 
 ## 2. À noite, ninguém sabe onde há vaga  (0:20)
 Dois detalhes guiaram o nosso trabalho. A gente contou as vagas no local: são 170, em três áreas. E, como o chão quase não tem vaga pintada, decidimos contar por fileira, e não vaga por vaga.

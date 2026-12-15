@@ -1,4 +1,6 @@
-# Estacionamento Inteligente (SENAI Blumenau)
+# IntelPark — Estacionamento Inteligente (SENAI Blumenau)
+
+Em 15/12/2026 o produto passou a se chamar **IntelPark** (mesmo nome da série de notebooks do professor, intelpark1/2): logo do site (`assets/logo.svg`), título da aba, capa dos slides (artefato renomeado "IntelPark — apresentação"), roteiro e arquivos da pasta de cima (`Apresentação - IntelPark.pdf/.pptx`, `Roteiro - IntelPark.docx`). O nome da pasta e do repositório continua o mesmo.
 
 Responda sempre em português. Esta pasta (`Desktop\Claude\...`) é a cópia de trabalho e o repositório Git
 (remoto: `https://github.com/leticiafossa-blip/Estacionamento.git`, branch `main`). A cópia antiga em

@@ -1,4 +1,4 @@
-"""Site do Estacionamento Inteligente — SENAI Blumenau.
+"""Site do IntelPark (estacionamento inteligente) — SENAI Blumenau.
 
 Executar:  streamlit run app.py
 """
@@ -8,7 +8,7 @@ import streamlit as st
 import sistema
 import ui
 
-st.set_page_config(page_title='Estacionamento Inteligente — SENAI',
+st.set_page_config(page_title='IntelPark — Estacionamento SENAI',
                    page_icon=f'{sistema.RAIZ}/assets/icone.svg', layout='wide')
 ui.aplicar_estilo()
 
