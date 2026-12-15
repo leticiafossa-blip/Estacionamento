@@ -1,5 +1,7 @@
 """Painel do guarda: todas as áreas e câmeras, e para onde mandar o próximo carro."""
 
+import re
+
 import cv2
 import plotly.express as px
 import streamlit as st
@@ -45,9 +47,24 @@ def miniatura(imagem, largura=640, altura=360):
         novo = round(h * largura / altura)
         imagem = imagem[:, (w - novo) // 2:(w - novo) // 2 + novo]
     else:
+        # Foto mais alta que 16:9 (C Rampa): corta embaixo, para o relógio do topo continuar visível
         novo = round(w * altura / largura)
-        imagem = imagem[(h - novo) // 2:(h - novo) // 2 + novo]
+        imagem = imagem[:novo]
     return cv2.resize(imagem, (largura, altura), interpolation=cv2.INTER_AREA)
+
+
+def legenda_fileiras(id_camera):
+    """Legenda embaixo da foto: cada fileira com sua cor e as vagas livres."""
+    da_camera = estado[estado['camera_id'] == id_camera].sort_values('setor')
+    itens = []
+    for r in da_camera.itertuples():
+        cor = mapa.CORES[sistema.faixa(r.taxa, r.livres)[0]]
+        nome = re.sub(r'^(A/B ?\d|H ?\d|C Esc\.?|C Rampa)\s+', '', r.setor)
+        itens.append(f'<span style="display:inline-flex;align-items:center;gap:6px;margin:0 14px 4px 0">'
+                     f'<i style="width:10px;height:10px;border-radius:3px;background:{cor};display:inline-block"></i>'
+                     f'{nome}: <b>{int(r.livres)}</b>/{int(r.capacidade)}</span>')
+    return ('<div style="font-size:12.5px;color:var(--fraco);margin:6px 2px 0;'
+            'display:flex;flex-wrap:wrap">' + ''.join(itens) + '</div>')
 
 
 def resumo_camera(id_camera, config):
@@ -111,7 +128,7 @@ with aba_cameras:
                 continue
             imagem = imagem_da(id_camera, config)
             if imagem is not None:
-                st.image(imagem, width='stretch')
+                st.image(miniatura(imagem, 1280, 720), width='stretch')
             area = areas[areas['area'] == config.get('area')]
             if not area.empty and area['sobreposta'].iloc[0]:
                 # Câmeras que olham o mesmo estacionamento: cada uma só vê parte dele,
@@ -130,8 +147,9 @@ with aba_cameras:
             if (hora - gravado).total_seconds() > 30:
                 # A câmera só grava com movimento: a imagem é a última gravada
                 texto += f'<br><small>última imagem gravada: {gravado:%H:%M:%S} (a câmera grava só com movimento)</small>'
+            legenda = '' if (not area.empty and area['sobreposta'].iloc[0]) else legenda_fileiras(id_camera)
             ui.html(f'<div class="ei-cam"><span class="ei-ponto"></span><b>{config["camera"]}</b>'
-                    f'<span style="text-align:right">{texto}</span></div><div style="height:14px"></div>')
+                    f'<span style="text-align:right">{texto}</span></div>{legenda}<div style="height:14px"></div>')
 
     ui.secao('Detalhe por fileira')
     ui.html(ui.tabela_setores(estado))

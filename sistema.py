@@ -275,14 +275,15 @@ def imagem_camera(id_camera, config, horario, estado):
         with open(caixas, encoding='utf-8') as arquivo:
             resumo['veiculos'] = [dict(caixa=np.array(v['caixa'], dtype=float),
                                        estacionado=v['estacionado']) for v in json.load(arquivo)]
+    # Os números ("X livres") não são escritos na foto, para não cobrir os carros:
+    # o site mostra uma legenda embaixo de cada câmera.
     # Câmeras que olham o mesmo estacionamento (A/B 1 e A/B 2): cada uma vê um
-    # pedaço diferente, então as fileiras recebem a cor da ÁREA inteira e não
-    # escrevem números próprios — as duas fotos contam a mesma história.
-    rotulos = True
+    # pedaço diferente, então as fileiras recebem a cor da ÁREA inteira —
+    # as duas fotos contam a mesma história.
+    rotulos = False
     area = por_area(estado)
     area = area[area['area'] == config.get('area')] if not area.empty else area
     if not area.empty and bool(area['sobreposta'].iloc[0]):
-        rotulos = False
         for s in resumo['setores']:
             s['taxa'] = float(area['taxa'].iloc[0])
     imagem = est.desenhar(foto, resumo, setores, linhas, largura_saida=largura, painel=False,
@@ -308,6 +309,12 @@ def _quadro(caminho, segundo):
     return cv2.resize(quadro, None, fx=960 / quadro.shape[1], fy=960 / quadro.shape[1])
 
 
+# Pausa do gravador a partir da qual o trecho é tratado como "sem gravação".
+# Com 30 s, pausas curtas (10–20 s) passavam e a imagem ficava atrasada em
+# relação às outras câmeras (ex.: H 3 às 18:17 mostrava 18:17:29).
+SALTO_MINIMO_S = 3
+
+
 def momento_gravado(config, horario):
     """(segundo do vídeo, horário real desse quadro) para mostrar no horário pedido.
 
@@ -321,7 +328,7 @@ def momento_gravado(config, horario):
     for (t1, h1), (t2, h2) in zip(pontos, pontos[1:]):
         if h1 <= horario < h2:
             dv, dh = t2 - t1, (h2 - h1).total_seconds()
-            if dh > dv + 30:
+            if dh > dv + SALTO_MINIMO_S:
                 # Houve salto em algum ponto deste trecho, mas não se sabe onde:
                 # fica no último quadro de horário conferido (nunca mostra um
                 # quadro "do futuro", de depois do salto)
