@@ -16,7 +16,7 @@ Boa noite, pessoal. Eu sou a Leticia, e esse é o Mateus. Vamos mostrar o IntelP
 Dois detalhes guiaram o nosso trabalho. A gente contou as vagas uma a uma no local: são 170, em três áreas. Mas, como o chão quase não tem vaga pintada, a câmera não tem como marcar cada vaga. Então o sistema olha a fileira: conta os carros parados nela e compara com quantas vagas ela tem.
 
 ## 3. Da imagem da câmera à vaga livre  (0:25)
-O sistema funciona assim: a cada três segundos ele pega uma foto de cada câmera, o YOLO acha os carros, e a gente conta quantos estão parados em cada fileira. As vagas da fileira menos os carros dá as vagas livres.
+O sistema funciona assim: a cada três segundos ele pega uma foto de cada câmera, o YOLO acha os carros, e o sistema conta quantos estão parados em cada fileira. As vagas da fileira menos os carros parados dá as vagas livres.
 
 ## 4. Mesma imagem, duas respostas  (0:25)
 Partimos do código do professor, com o mesmo YOLO, e o que acrescentamos foram as fileiras. Na mesma foto: contando a área toda, são 25 veículos. Com as fileiras, dá para ver que sobram 3 vagas de 28, e onde elas estão.
@@ -66,4 +66,4 @@ Troque para o site. Siga a ordem: 1) Vagas agora: total, melhor opção, mapa; e
 - **Por que a linha só na A/B?** Na área H, a entrada fica bem na borda da imagem: o carro aparece no canto e já vira para as vagas, então não tem um ponto por onde todos passam. Ao vivo seria igual, porque o problema é a posição da câmera. Na C, a entrada fica atrás de bandeiras e postes. Com uma câmera virada para cada entrada, a mesma linha funcionaria nas três áreas.
 - **Funciona ao vivo?** Hoje ele lê os vídeos gravados e já funciona assim. Para ficar ao vivo, bastaria trocar o arquivo de vídeo pelo endereço da câmera; o resto do sistema é o mesmo. Uma foto a cada 3 segundos por câmera roda num computador comum.
 - **Por que o dia inteiro só na H 3?** Por tempo: rodar 24 horas leva algumas horas por câmera, e nas outras o horário da gravação teria que ser marcado à mão. Escolhemos a H 3 para mostrar o dia e a noite; nas outras testamos das 18h às 19h. O sistema é o mesmo: com as gravações completas, ele roda igual, sem mudar nada.
-- **E as vagas que nenhuma câmera vê?** A gente estima usando a mesma ocupação das vagas que aparecem naquela área. Por isso o site mostra um "~" antes do total, para deixar claro que é aproximado.
+- **E as vagas que nenhuma câmera vê?** O sistema estima usando a mesma ocupação das vagas que aparecem naquela área. Por isso o site mostra um "~" antes do total, para deixar claro que é aproximado.
