@@ -5,60 +5,60 @@ Versão para o grupo ler, comentar e dividir as falas: [Roteiro da apresentaçã
 Slides: artefato **Estacionamento Inteligente — apresentação** (link no Claude; dá para apresentar direto ou baixar em PowerPoint/PDF).
 Imagens dos slides: pasta `slides/` (`fotos/` = imagens tiradas dos vídeos; `site_*.png` = telas do site; gráficos `.png`).
 
-Tempo total: cerca de 13 minutos (17 slides). Cada slide abaixo tem o que falar; o mesmo texto está nas notas do apresentador.
+Tempo total: cerca de 11 minutos e meio (17 slides; Leticia cerca de 5 min, Mateus cerca de 6 min e meio). Cada slide abaixo tem o que falar; o mesmo texto está nas notas do apresentador.
 
 Grupo: Leticia Barcellos (slides 1–8) e Mateus Vargas (slides 9–17). Item para preencher antes: erro médio do acerto (slide Resultados, depois da planilha de contagem).
 
 ## 1. Estacionamento Inteligente  (0:20)
 Boa noite, pessoal. Eu sou a Leticia, e esse é o Mateus. Como todos nós trabalhamos com o mesmo estacionamento, a gente vai mostrar o caminho que o nosso grupo seguiu e o que descobriu no meio dele.
 
-## 2. À noite, ninguém sabe onde há vaga  (0:40)
+## 2. À noite, ninguém sabe onde há vaga  (0:35)
 Vocês já conhecem bem o problema, então vou só lembrar dois detalhes que acabaram guiando o nosso trabalho. A gente foi até o estacionamento e contou as vagas: são 170, sendo 90 na H, 32 na A/B e 48 na C. E, como o chão é de paver e quase não tem vaga pintada, a gente decidiu contar por fileira em vez de vaga por vaga.
 
-## 3. As câmeras viram sensores de vaga  (0:40)
+## 3. As câmeras viram sensores de vaga  (0:30)
 Antes de explicar como funciona, queria mostrar onde a gente chegou. No meio, o mapa do campus com a ocupação de cada área: verde tem vaga, laranja tem pouca e vermelho está quase cheio. Do lado, a tela do guarda, com as sete câmeras ao mesmo tempo e cada fileira pintada da sua cor.
 
-## 4. Da imagem da câmera à vaga livre  (1:00)
+## 4. Da imagem da câmera à vaga livre  (0:45)
 Funciona em três passos. A gente pega uma foto de cada câmera a cada três segundos, porque carro estacionado não sai andando. O YOLO encontra os veículos. Depois, a gente desenhou as fileiras de vagas na imagem e conta quantos carros tem em cada uma: as vagas da fileira menos os carros nela dá as vagas livres. E tem três cuidados: o sistema acompanha cada carro, só conta quem está parado há pelo menos 10 segundos e faz uma média de 2 minutos, para o número não ficar pulando.
 
-## 5. O mesmo YOLO do professor, usado de outro jeito  (1:00)
+## 5. O mesmo YOLO do professor, usado de outro jeito  (0:50)
 Assim como todo mundo, a gente partiu do código do professor, que foi uma ótima base: o intelpark1 conta os carros numa área da imagem, e o intelpark2 conta quem passa por uma linha. Usamos o mesmo YOLO26, numa versão menor, que roda no notebook sem placa de vídeo, e não treinamos de novo. O que a gente acrescentou foi em volta do modelo: em vez de uma área só, 17 fileiras, cada uma com o seu número de vagas; em vez de contar carros, contar vagas livres; e só contar carro parado. A linha do intelpark2 também está no sistema, na entrada da A/B.
 
-## 6. Mesma imagem, duas respostas  (0:30)
+## 6. Mesma imagem, duas respostas  (0:25)
 Aqui dá para comparar as duas formas na mesma foto. À esquerda, contando a área toda, como no intelpark1: 25 veículos. À direita, com as fileiras: 3 vagas livres de 28, duas na fileira da direita e uma lá no fundo. Assim o motorista também fica sabendo onde procurar.
 
-## 7. Cada ajuste veio de um problema visto nos testes  (1:00)
+## 7. Cada ajuste veio de um problema visto nos testes  (0:55)
 Tudo o que a gente mudou veio de um problema que apareceu nos testes. Vou contar dois. O primeiro: a gente achou que ia precisar clarear a imagem à noite. Mas, por causa dos postes, a imagem da noite é quase tão clara quanto a do dia, e clarear não ajudou. O que funcionou foi usar o horário para saber se é noite e deixar o modelo um pouco menos exigente nesse horário. O segundo: quando um carro passa na frente de outro, o de trás some por uns segundos, e parecia que tinha aberto uma vaga. Com a média de dois minutos, esse sobe e desce caiu mais ou menos quatro vezes.
 
-## 8. Carro pequeno no fundo: recortar e ampliar  (0:30)
+## 8. Carro pequeno no fundo: recortar e ampliar  (0:40)
 Esse foi um problema bem visível. Nessa câmera, a fileira do fundo fica longe, os carros aparecem pequenininhos, e o modelo só achava três ou quatro. Então a gente recorta só esse pedaço, aumenta três vezes e pede para o modelo olhar de novo. Aí ele achou de oito a onze carros. Na câmera da rampa isso piorou, porque lá os carros já aparecem grandes, então o zoom ficou só onde ajuda. Agora o Mateus continua.
 
-## 9. O mesmo sistema funciona nas 24 horas  (0:40)
+## 9. O mesmo sistema funciona nas 24 horas  (0:45)
 Obrigado, Leticia. O professor pediu para funcionar de dia e de noite. Então a gente rodou o sistema nas 24 horas de uma das câmeras, a H 3, sem mudar nada na configuração. Esse gráfico é o dia inteiro: de madrugada está quase vazio, às oito da manhã enche, no almoço esvazia um pouco, e o pico é às oito da noite, com 75% ocupado. É bem a rotina do SENAI. Ou seja: o sistema funciona tanto com a luz do dia quanto com a luz dos postes.
 
-## 10. 24 horas da H 3 em 40 segundos  (0:40)
+## 10. 24 horas da H 3 em 40 segundos  (0:50)
 Vídeo `slides/timelapse_h3.mp4` (toca sozinho no slide; refazer com `python gerar_timelapse.py`).
 E esse vídeo mostra esse mesmo dia, as 24 horas, em 40 segundos. Cada segundo é mais ou menos meia hora. Reparem: cada carro parado ganha um quadrado vermelho, a fileira muda de cor conforme vai enchendo, o número de vagas livres do lado vai mudando, e embaixo o gráfico vai se desenhando. Dá para ver a manhã enchendo, o almoço esvaziando e a noite enchendo de novo, com a troca de luz no meio.
 
-## 11. Quem entra e quem sai da Área A/B  (0:40)
+## 11. Quem entra e quem sai da Área A/B  (0:45)
 Agora a linha, que a gente aproveitou do intelpark2. Marcamos uma linha na entrada da A/B, do lado da placa de lotado, e o sistema sabe se o carro entrou ou saiu pelo lado para onde ele foi. Entre seis e sete da noite passaram seis carros por ali, e o sistema contou os seis. Teve um caso em que ele se confundiu e contou uma saída e uma entrada para o mesmo carro. A gente resolveu com uma regra simples: se isso acontece em até três segundos, conta como um carro só.
 
-## 12. A linha conta quem passa, as câmeras conferem  (0:40)
+## 12. A linha conta quem passa, as câmeras conferem  (0:45)
 Por que usar a linha e as câmeras juntas? A linha conta quem entra e quem sai. Mas, se um carro entra por outro lugar, ela erra, e esse erro fica lá para sempre. As câmeras não têm esse problema, porque elas olham as fileiras e veem quantos carros estão parados. No gráfico, as duas começam a se separar, porque entraram carros pelo fundo, onde não tem linha. Às 18:16 a diferença passou de três carros por três minutos seguidos, e as câmeras corrigiram o número da linha. Depois disso, as duas andam juntas.
 
-## 13. Por que a Área H não tem linha  (0:40)
+## 13. Por que a Área H não tem linha  (1:00)
 E por que não tem linha na área H? Essas linhas amarelas são o caminho de cada carro. A entrada da área H fica bem na borda de cima da imagem: a rua de onde os carros vêm já está fora da câmera. O carro aparece no canto e já vira para as vagas. Não existe um ponto por onde todos passam, então não tem onde colocar a linha. E isso não muda se for ao vivo, porque o problema é onde a câmera está, não o modelo. Na A/B funciona porque a entrada aparece no meio da imagem. A solução seria uma câmera virada para a entrada de cada área. Na área C acontece algo parecido: a entrada fica atrás de bandeiras e postes.
 
-## 14. Uma tela para o aluno, outra para o guarda  (0:30)
+## 14. Uma tela para o aluno, outra para o guarda  (0:35)
 No final, tudo isso vira um site. À esquerda, a tela do aluno, que daria para colocar numa TV na entrada ou abrir no celular: quantas vagas livres tem, qual a melhor opção e o mapa. Ela se atualiza sozinha a cada 10 segundos. À direita, o painel do guarda: para onde mandar o motorista, as sete câmeras, a entrada da A/B e o histórico do dia.
 
 ## 15. O que o sistema já processou  (0:40)
 Em números: sete câmeras, dezessete fileiras, as 170 vagas, quase doze horas de vídeo e mais de treze mil fotos analisadas. A gente separou nove situações e conferiu olhando a imagem. Toda vez que mudávamos alguma coisa, rodávamos de novo para ver se continuavam certas. A linha contou as seis passagens. E, para medir o acerto, a gente contou os carros nas fotos na mão e comparou com o sistema: o erro médio foi de [preencher] carro por fileira.
 
-## 16. O que ainda falta para usar de verdade  (0:40)
+## 16. O que ainda falta para usar de verdade  (0:45)
 Claro que ainda não está perfeito. Nas fileiras muito longe ou escondidas, o sistema erra um ou dois carros. E algumas vagas nenhuma câmera enxerga; essas a gente estima pela ocupação das que aparecem. Para virar um produto de verdade, os próximos passos são: ligar nas câmeras ao vivo, colocar uma câmera virada para as entradas da H e da C e treinar o modelo com fotos do próprio SENAI. O dia inteiro a gente rodou só na H 3; nas outras câmeras testamos uma hora. O sistema é o mesmo, só falta rodar com as gravações completas.
 
-## 17. Quem apresentou  (0:40)
+## 17. Quem apresentou  (0:25)
 Mateus: "Esse trabalho foi feito por nós dois. A Leticia apresentou o problema e como o sistema funciona, e eu apresentei o dia e a noite, a linha, o site e os resultados." Os dois: "Obrigado! Se tiverem perguntas, a gente responde."
 
 ## Demonstração no site (sem slide; só se der tempo)  (4:00)
