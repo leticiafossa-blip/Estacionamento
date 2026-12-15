@@ -52,7 +52,14 @@ if perfil == 'aluno':
 elif perfil == 'guarda':
     menu = [guarda]
 else:
-    menu = {'': [aluno, guarda], 'Administração': [demo, videos]}
+    # Detecção dos carros e Configurar câmeras saíram do menu a pedido da Leticia
+    # (15/12/2026). Continuam acessíveis à administração por /?config=1
+    if st.query_params.get('config') == '1':
+        st.session_state['config'] = True
+    if st.session_state.get('config'):
+        menu = {'': [aluno, guarda], 'Administração': [demo, videos]}
+    else:
+        menu = [aluno, guarda]
 pagina = st.navigation(menu)
 
 if pagina in (aluno, guarda):
