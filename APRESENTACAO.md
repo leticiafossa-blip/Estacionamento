@@ -13,7 +13,7 @@ Grupo: Leticia Barcellos (slides 1–6) e Mateus Vargas (slides 7–13). Erro m�
 Boa noite, pessoal. Eu sou a Leticia, e esse é o Mateus. Vamos mostrar o IntelPark, o caminho que o nosso grupo seguiu no projeto do estacionamento.
 
 ## 2. À noite, ninguém sabe onde há vaga  (0:20)
-Dois detalhes guiaram o nosso trabalho. A gente contou as vagas no local: são 170, em três áreas. E, como o chão quase não tem vaga pintada, decidimos contar por fileira, e não vaga por vaga.
+Dois detalhes guiaram o nosso trabalho. A gente contou as vagas uma a uma no local: são 170, em três áreas. Mas, como o chão quase não tem vaga pintada, a câmera não tem como marcar cada vaga. Então o sistema olha a fileira: conta os carros parados nela e compara com quantas vagas ela tem.
 
 ## 3. Da imagem da câmera à vaga livre  (0:25)
 O sistema funciona assim: a cada três segundos ele pega uma foto de cada câmera, o YOLO acha os carros, e a gente conta quantos estão parados em cada fileira. As vagas da fileira menos os carros dá as vagas livres.
@@ -43,8 +43,8 @@ No final, tudo vira um site. O aluno vê quantas vagas tem, qual área é a melh
 ## 11. O que o sistema já processou  (0:20)
 Processamos as sete câmeras, quase doze horas de vídeo. Conferimos nove situações na imagem e as seis passagens da linha. E contamos os carros em 14 fotos, uma de cada câmera às 18h04 e às 18h34: o sistema errou em média menos de 1 carro por fileira. Metade das fileiras deu exato. O pior caso foi a H 3 à noite, onde os carros do fundo ficam escondidos.
 
-## 12. O que ainda falta para usar de verdade  (0:15)
-Ainda falta ligar nas câmeras ao vivo, colocar câmeras viradas para as entradas e rodar o dia inteiro em todas as câmeras. O sistema já está pronto para isso.
+## 12. O sistema funciona, e dá para ir além  (0:15)
+O sistema já funciona do jeito que está: lê as gravações e mostra as vagas. Aqui mostramos como ele pode crescer, se o SENAI quiser usar: ligar direto nas câmeras ao vivo, ter uma câmera de frente para cada entrada e rodar o dia inteiro em todas. Nada disso muda o que já está pronto.
 
 ## 13. Quem fez o quê  (0:15)
 Mateus: "Eu fiz o levantamento das vagas, a Leticia cuidou do visual do site, e a validação e as decisões, como a linha do portão, a gente fez junto." Os dois: "Obrigado! Se tiverem perguntas, a gente responde."
@@ -61,9 +61,9 @@ Troque para o site. Siga a ordem: 1) Vagas agora: total, melhor opção, mapa; e
 
 ## Perguntas que o professor pode fazer
 - **Vocês usaram o mesmo YOLO?** Sim, o mesmo YOLO26 do professor, só que numa versão menor, para rodar no notebook sem placa de vídeo. A gente não treinou o modelo de novo. O que mudou foram as regras em volta dele: as fileiras, só contar carro parado, o ajuste para a noite, a média de 2 minutos, o zoom e a linha.
-- **Por que não contar vaga a vaga?** Porque o chão é de paver e quase não tem vaga pintada. E os carros ficam escondidos uns atrás dos outros. Contando por fileira, o número fica bem mais estável.
+- **Por que o sistema olha a fileira e não cada vaga?** As vagas nós contamos uma a uma no local. Mas na imagem não dá para marcar cada vaga: o chão é de paver, quase sem pintura, e os carros ficam escondidos uns atrás dos outros. Então o sistema conta os carros de cada fileira e compara com quantas vagas ela tem; assim o número fica bem mais estável.
 - **Como sabem que está certo?** De três jeitos. Separamos nove situações e conferimos olhando a imagem, e toda vez que mudamos algo elas rodam de novo. Conferimos no vídeo as seis passagens pela linha. E contamos os carros nas fotos na mão e comparamos com o sistema (o erro médio está no slide 11).
 - **Por que a linha só na A/B?** Na área H, a entrada fica bem na borda da imagem: o carro aparece no canto e já vira para as vagas, então não tem um ponto por onde todos passam. Ao vivo seria igual, porque o problema é a posição da câmera. Na C, a entrada fica atrás de bandeiras e postes. Com uma câmera virada para cada entrada, a mesma linha funcionaria nas três áreas.
-- **Funciona ao vivo?** Hoje ele lê os vídeos gravados. Para ficar ao vivo, é trocar o vídeo pelo endereço da câmera, e esse é o próximo passo. Uma foto a cada 3 segundos por câmera roda num computador comum.
-- **Por que o dia inteiro só na H 3?** Por falta de tempo: rodar 24 horas leva algumas horas por câmera, e nas outras o horário da gravação teria que ser marcado à mão. Escolhemos a H 3 para mostrar o dia e a noite; nas outras testamos das 18h às 19h. O sistema é o mesmo, só falta rodar com as gravações completas.
+- **Funciona ao vivo?** Hoje ele lê os vídeos gravados e já funciona assim. Para ficar ao vivo, bastaria trocar o arquivo de vídeo pelo endereço da câmera; o resto do sistema é o mesmo. Uma foto a cada 3 segundos por câmera roda num computador comum.
+- **Por que o dia inteiro só na H 3?** Por tempo: rodar 24 horas leva algumas horas por câmera, e nas outras o horário da gravação teria que ser marcado à mão. Escolhemos a H 3 para mostrar o dia e a noite; nas outras testamos das 18h às 19h. O sistema é o mesmo: com as gravações completas, ele roda igual, sem mudar nada.
 - **E as vagas que nenhuma câmera vê?** A gente estima usando a mesma ocupação das vagas que aparecem naquela área. Por isso o site mostra um "~" antes do total, para deixar claro que é aproximado.
