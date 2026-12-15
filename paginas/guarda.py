@@ -1,5 +1,6 @@
 """Painel do guarda: todas as áreas e câmeras, e para onde mandar o próximo carro."""
 
+import cv2
 import plotly.express as px
 import streamlit as st
 
@@ -13,7 +14,7 @@ if hora is None:
     ui.vazio('Nenhum vídeo processado ainda', 'Use Configurar câmeras, no menu lateral.')
     st.stop()
 
-cameras = sistema.listar_cameras()
+cameras = dict(sorted(sistema.listar_cameras().items(), key=lambda c: c[1]['camera']))  # ordem alfabética
 estado = sistema.estado_em(hora)
 areas = sistema.por_area(estado)
 if estado.empty:
@@ -35,6 +36,18 @@ def imagem_da(id_camera, config):
         sem_estado = estado[estado['camera_id'] == id_camera].empty
         _imagens[id_camera] = None if sem_estado else sistema.imagem_camera(id_camera, config, hora, estado)
     return _imagens[id_camera]
+
+
+def miniatura(imagem, largura=640, altura=360):
+    """Recorta o centro da foto em 16:9, para todas as miniaturas ficarem do mesmo tamanho."""
+    h, w = imagem.shape[:2]
+    if w / h > largura / altura:
+        novo = round(h * largura / altura)
+        imagem = imagem[:, (w - novo) // 2:(w - novo) // 2 + novo]
+    else:
+        novo = round(w * altura / largura)
+        imagem = imagem[(h - novo) // 2:(h - novo) // 2 + novo]
+    return cv2.resize(imagem, (largura, altura), interpolation=cv2.INTER_AREA)
 
 
 def resumo_camera(id_camera, config):
@@ -77,9 +90,12 @@ with aba_geral:
                     ui.html(f'<div class="ei-card ei-vazio" style="padding:24px 8px"><b>{config["camera"]}</b>'
                             'sem gravação neste horário</div>')
                     continue
-                st.image(imagem, width='stretch')
-                ui.html(f'<div class="ei-cam"><span class="ei-ponto"></span><b>{config["camera"].replace("Estac. ", "")}</b>'
-                        f'<span>{resumo_camera(id_camera, config)}</span></div><div style="height:8px"></div>')
+                st.image(miniatura(imagem), width='stretch')
+                ui.html(f'<div class="ei-cam" style="justify-content:flex-start">'
+                        f'<span class="ei-ponto" style="margin-left:0"></span>'
+                        f'<b>{config["camera"].replace("Estac. ", "")}</b>'
+                        f'<span style="margin-left:auto">{resumo_camera(id_camera, config)}</span></div>'
+                        '<div style="height:8px"></div>')
 
 # ---------------------------------------------------------------------------
 # Câmeras
