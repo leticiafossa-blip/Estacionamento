@@ -30,12 +30,14 @@ with esquerda:
     ui.html(ui.grade([ui.cartao_area(a, ui.observacao_area(a)) for a in areas.itertuples()], 3))
 with direita:
     ui.secao('Mapa')
-    # Só a parte do campus com as áreas (dos blocos G/F até a legenda), na altura
-    # da coluna da esquerda, para as duas colunas ficarem do mesmo tamanho
+    # Só a parte do campus com as áreas: o corte (y=184) passa logo abaixo dos
+    # blocos G e F, sem cortar prédio nenhum; cantos arredondados e altura igual
+    # à da coluna da esquerda, para as duas colunas ficarem do mesmo tamanho
     desenho = (mapa.svg(areas, sistema.tema_escuro())
-               .replace('viewBox="0 0 400 940"', 'viewBox="0 170 400 760"', 1)
-               .replace('width:100%;max-width:440px;', 'height:460px;width:auto;max-width:100%;', 1))
-    ui.html(f'<div class="ei-card" style="padding:10px">{desenho}</div>')
+               .replace('viewBox="0 0 400 940"', 'viewBox="0 184 400 750"', 1)
+               .replace('width:100%;max-width:440px;',
+                        'height:440px;width:auto;max-width:100%;border-radius:12px;overflow:hidden;', 1))
+    ui.html(f'<div class="ei-card" style="padding:10px;margin-bottom:18px">{desenho}</div>')
 
 # Ajuda o aluno a escolher o horário de chegada
 dia = sistema.serie_por_area('5min')
