@@ -604,7 +604,7 @@ def janela_gravada():
 
 def ajuste_relogio():
     """Ajuste salvo na Administração: {inicio, velocidade, marco} (ou o padrão)."""
-    padrao = dict(inicio=None, velocidade=1, marco=INICIO_SERVIDOR, horario_real=True)
+    padrao = dict(inicio=None, velocidade=1, marco=INICIO_SERVIDOR, horario_real=True, trecho_min=0)
     if os.path.exists(ARQUIVO_RELOGIO):
         try:
             with open(ARQUIVO_RELOGIO, encoding='utf-8') as arquivo:
@@ -614,12 +614,16 @@ def ajuste_relogio():
     return padrao
 
 
-def salvar_ajuste_relogio(inicio=None, velocidade=1, horario_real=True):
-    """Recomeça o relógio agora, a partir de `inicio` (datetime) e na velocidade dada."""
+def salvar_ajuste_relogio(inicio=None, velocidade=1, horario_real=True, trecho_min=0):
+    """Recomeça o relógio agora, a partir de `inicio` (datetime) e na velocidade dada.
+
+    trecho_min > 0 = modo apresentação: repete só esse trecho da gravação, e
+    cada vez que o site é aberto o trecho recomeça do início.
+    """
     os.makedirs(PASTA_DADOS, exist_ok=True)
     with open(ARQUIVO_RELOGIO, 'w', encoding='utf-8') as arquivo:
         json.dump(dict(inicio=inicio.isoformat() if inicio else None, velocidade=velocidade,
-                       marco=time.time(), horario_real=horario_real), arquivo)
+                       marco=time.time(), horario_real=horario_real, trecho_min=int(trecho_min)), arquivo)
 
 
 def horario_atual():
@@ -629,6 +633,15 @@ def horario_atual():
         return None
     inicio_janela, fim_janela = janela
     ajuste = ajuste_relogio()
+    if ajuste.get('trecho_min'):
+        # Modo apresentação: o mesmo trecho em loop, contado a partir de quando
+        # esta aba do site foi aberta (abrir de novo = recomeçar do início)
+        partida = datetime.fromisoformat(ajuste['inicio']) if ajuste['inicio'] else inicio_janela
+        partida = min(max(partida, inicio_janela), fim_janela)
+        trecho = max(min(ajuste['trecho_min'] * 60, (fim_janela - partida).total_seconds()), 1)
+        marco = st.session_state.setdefault('marco_apresentacao', time.time())
+        decorrido = (time.time() - marco) * ajuste['velocidade']
+        return partida + timedelta(seconds=int(decorrido % trecho))
     if ajuste['horario_real']:
         agora = datetime.combine(inicio_janela.date(), datetime.now().time()).replace(microsecond=0)
         if inicio_janela <= agora <= fim_janela:
@@ -644,6 +657,8 @@ def horario_atual():
 def modo_relogio():
     """Descrição curta do relógio atual, para a página de apresentação."""
     ajuste = ajuste_relogio()
+    if ajuste.get('trecho_min'):
+        return f"Apresentação: {ajuste['trecho_min']} min em loop"
     if ajuste['velocidade'] == 0:
         return 'Congelado'
     if ajuste['velocidade'] > 1:

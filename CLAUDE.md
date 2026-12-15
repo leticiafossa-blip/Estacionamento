@@ -81,7 +81,7 @@ implementação 20%, apresentação 10%, trabalho em equipe 20%. Roteiro do rela
   Em 11/12 os nomes do menu ficaram mais diretos (antes: Demonstração/Detecção ao vivo, Administração/Câmeras e vídeos).
 - Sem controle de horário nas telas públicas: o site mostra "ao vivo" (hora real se cair em 18–19 h, senão
   reproduz a gravação em tempo real em loop) e se atualiza a cada 10 s. Controle da demonstração em
-  Configurar câmeras → ⏱️ Relógio do site (início, velocidade 1–60× ou congelado, voltar ao tempo real).
+  Configurar câmeras → ⏱️ Relógio do site (início, velocidade 1–60× ou congelado, voltar ao tempo real). Em 15/12 ganhou o **modo apresentação** (`trecho_min` em `dados/relogio_site.json`): repete só um trecho (10/20/30 min) a partir do início escolhido, e cada vez que o site é aberto o trecho recomeça (relógio por sessão do navegador). Deixado ligado em 18:00 + 20 min para a apresentação; "Voltar ao tempo real" desliga.
 - Planta do campus redesenhada em SVG (`mapa.py`), modos claro e escuro, visual "profissional" aprovado.
 - O painel tira a imagem direto do vídeo no segundo do relógio do site; sem gravação naquele horário, mostra a
   última imagem com aviso.

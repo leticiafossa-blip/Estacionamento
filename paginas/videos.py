@@ -55,12 +55,17 @@ with st.expander('⏱️ Relógio do site (ensaio da apresentação)'):
                                       (0, 1, 2, 5, 10, 30, 60) else 1,
                                       format_func=lambda v: {0: 'congelado', 1: 'tempo real'}.get(v, f'{v}×'))
         horario_real = c3.toggle('Usar o horário real quando possível', ajuste['horario_real'])
+        trecho = st.select_slider('Modo apresentação: repetir só um trecho', [0, 10, 20, 30],
+                                  value=ajuste.get('trecho_min', 0) if ajuste.get('trecho_min', 0) in (0, 10, 20, 30) else 0,
+                                  format_func=lambda v: 'desligado (gravação inteira)' if v == 0 else f'{v} min',
+                                  help='Repete só esse trecho a partir de "Começar em". Cada vez que o site é '
+                                       'aberto, o trecho recomeça do início.')
         st.caption(f'Modo atual: **{sistema.modo_relogio()}**. Para a demonstração: começar às 18:00 em 30× '
                    'passa 1 hora de gravação em 2 minutos; "congelado" para a tela no horário escolhido.')
         b1, b2 = st.columns(2)
         if b1.button('Aplicar e recomeçar agora', type='primary'):
             sistema.salvar_ajuste_relogio(datetime.combine(janela[0].date(), partida), velocidade,
-                                          horario_real and velocidade == 1)
+                                          horario_real and velocidade == 1 and not trecho, trecho)
             st.success('Pronto. As telas de aluno e guarda seguem o novo relógio na próxima atualização (até 10 s).')
         if b2.button('Voltar ao tempo real'):
             sistema.salvar_ajuste_relogio(None, 1, True)
