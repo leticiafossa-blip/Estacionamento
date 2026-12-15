@@ -22,15 +22,20 @@ if estado.empty:
 livres = int(areas['livres'].sum())
 capacidade = int(areas['capacidade'].sum())
 
-esquerda, direita = st.columns([5, 6], gap='large')
+esquerda, direita = st.columns([2, 1], gap='large')
 with esquerda:
     ui.html(ui.hero_aluno(livres, capacidade, hora))
     ui.html(ui.melhor_opcao(sistema.melhor_area(estado), sistema.melhores_setores(estado, 3)))
     ui.secao('Por área')
-    ui.html(ui.grade([ui.cartao_area(a, ui.observacao_area(a)) for a in areas.itertuples()], 1))
+    ui.html(ui.grade([ui.cartao_area(a, ui.observacao_area(a)) for a in areas.itertuples()], 3))
 with direita:
     ui.secao('Mapa')
-    ui.html(f'<div class="ei-card" style="padding:10px">{mapa.svg(areas, sistema.tema_escuro())}</div>')
+    # Só a parte do campus com as áreas (dos blocos G/F até a legenda), na altura
+    # da coluna da esquerda, para as duas colunas ficarem do mesmo tamanho
+    desenho = (mapa.svg(areas, sistema.tema_escuro())
+               .replace('viewBox="0 0 400 940"', 'viewBox="0 170 400 760"', 1)
+               .replace('width:100%;max-width:440px;', 'height:460px;width:auto;max-width:100%;', 1))
+    ui.html(f'<div class="ei-card" style="padding:10px">{desenho}</div>')
 
 # Ajuda o aluno a escolher o horário de chegada
 dia = sistema.serie_por_area('5min')
