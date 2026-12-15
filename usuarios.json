@@ -1,0 +1,17 @@
+{
+  "aluno": {
+    "perfil": "aluno",
+    "sal": "4ddc8335c1bcecf1f89c4ffdf22a9acb",
+    "senha": "83ef83e2a66a561c795561b98a43f0dba78760f31eec8f49eee63c2494d77565"
+  },
+  "guarda": {
+    "perfil": "guarda",
+    "sal": "a2b92e778a8c2ee4ac7ffc109796e9ec",
+    "senha": "843f2883eab0a82b88667fa2b6766d85d9054251db3a1e7d5549037887c704a3"
+  },
+  "admin": {
+    "perfil": "admin",
+    "sal": "5749c8b43503fcadc3af5e18a9adced9",
+    "senha": "87c737bf1ebf840663b1a96b08d7627366cfd44d56780fa073c5cbb4715cc3d3"
+  }
+}

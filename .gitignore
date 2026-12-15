@@ -15,3 +15,6 @@ dados/**/progresso.json
 
 # Relógio do site ajustado na hora (estado local, não é configuração)
 dados/relogio_site.json
+
+# Senhas iniciais em texto aberto (só nesta máquina; no Git vai só o arquivo cifrado)
+SENHAS_INICIAIS.txt
